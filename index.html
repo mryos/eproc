@@ -80,8 +80,8 @@
 
   <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
 
-    <!-- LEFT PANEL: BRAND, SYARAT DOKUMEN & ANTI-PENIPUAN -->
-    <aside class="lg:col-span-5 ethos-panel-bg text-white p-6 sm:p-10 lg:p-11 flex flex-col justify-between gap-8">
+    <!-- LEFT PANEL: BRAND, PRODUCT SLIDER, SYARAT DOKUMEN & ANTI-PENIPUAN -->
+    <aside class="lg:col-span-5 ethos-panel-bg text-white p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-5">
       <!-- Top Brand -->
       <div class="relative z-10 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -102,53 +102,85 @@
       </div>
 
       <!-- Middle Content -->
-      <div class="relative z-10 space-y-6 my-auto">
-        <div class="space-y-2.5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-sky-100">
+      <div class="relative z-10 space-y-4 my-auto">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-sky-100">
             <span class="w-2 h-2 rounded-full bg-ethos-orange"></span>
             Tahap Prakualifikasi Rekanan
           </div>
-          <h1 class="text-2xl sm:text-3xl lg:text-[34px] font-bold leading-tight tracking-tight">
+          <h1 class="text-2xl sm:text-3xl font-bold leading-tight tracking-tight">
             Registrasi Vendor Mandiri
           </h1>
-          <p class="text-sm text-sky-100/85 leading-relaxed">
-            Bergabung sebagai mitra resmi pengadaan kami melalui proses pendaftaran online yang cepat, transparan, dan tanpa biaya.
+          <p class="text-xs sm:text-sm text-sky-100/85 leading-relaxed">
+            Bergabung sebagai mitra pengadaan resmi ekosistem brand Ethos secara cepat, transparan, dan tanpa biaya.
           </p>
         </div>
 
+        <!-- Product Showcase Slider Card (Opsi 1) -->
+        <div id="productShowcase" class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 flex items-center gap-4 shadow-lg">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-white overflow-hidden flex-shrink-0 shadow-sm border border-white/40 relative">
+            <img
+              id="slideImage"
+              src="assets/etawaku.jpg"
+              alt="Etawaku Platinum"
+              class="w-full h-full object-contain transition-opacity duration-300"
+            />
+          </div>
+          <div class="flex-1 min-w-0 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-orange-300">Portofolio Brand</span>
+              <div class="flex items-center gap-1">
+                <button type="button" id="prevSlideBtn" aria-label="Produk sebelumnya" class="w-6 h-6 rounded-md bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+                <button type="button" id="nextSlideBtn" aria-label="Produk berikutnya" class="w-6 h-6 rounded-md bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h3 id="slideTitle" class="text-sm sm:text-base font-bold text-white truncate">Etawaku Platinum</h3>
+            <p id="slideDesc" class="text-[11px] text-sky-100/80 line-clamp-2 leading-snug">Susu Kambing Etawa &amp; Krim Bubuk</p>
+            <div id="slideDots" class="flex items-center gap-1.5 pt-1"></div>
+          </div>
+        </div>
+
         <!-- Syarat Dokumen Glass Card -->
-        <div id="syarat-dokumen" class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 space-y-3">
+        <div id="syarat-dokumen" class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold text-white">Syarat Dokumen (1 File PDF)</h2>
+            <h2 class="text-xs sm:text-sm font-bold text-white">Syarat Dokumen (1 File PDF)</h2>
             <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-ethos-blue/30 border border-sky-300/30 text-sky-100">Maks. 25 MB</span>
           </div>
-          <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 text-xs text-sky-100/90">
-            <li class="flex items-center gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-ethos-blue text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0">1</span>
-              <span><strong>NIB (OSS RBA)</strong> &amp; lampiran KBLI</span>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-sky-100/90">
+            <li class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-full bg-ethos-blue text-white font-bold text-[10px] flex items-center justify-center flex-shrink-0">1</span>
+              <span><strong>NIB</strong> &amp; KBLI</span>
             </li>
-            <li class="flex items-center gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-ethos-blue text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0">2</span>
-              <span><strong>NPWP Badan</strong> &amp; SPPKP (jika PKP)</span>
+            <li class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-full bg-ethos-blue text-white font-bold text-[10px] flex items-center justify-center flex-shrink-0">2</span>
+              <span><strong>NPWP</strong> &amp; SPPKP</span>
             </li>
-            <li class="flex items-center gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-ethos-blue text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0">3</span>
-              <span><strong>Akta Perusahaan</strong> &amp; SK Kemenkumham</span>
+            <li class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-full bg-ethos-blue text-white font-bold text-[10px] flex items-center justify-center flex-shrink-0">3</span>
+              <span><strong>Akta</strong> &amp; SK</span>
             </li>
-            <li class="flex items-center gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-ethos-blue text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0">4</span>
-              <span><strong>Company Profile</strong> &amp; portofolio</span>
+            <li class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-full bg-ethos-blue text-white font-bold text-[10px] flex items-center justify-center flex-shrink-0">4</span>
+              <span><strong>Company Profile</strong></span>
             </li>
           </ul>
         </div>
 
         <!-- Peringatan Anti-Penipuan -->
-        <div id="anti-penipuan" class="flex items-start gap-3 p-3.5 rounded-xl bg-orange-500/15 border border-orange-400/30 text-xs text-orange-100 leading-relaxed">
+        <div id="anti-penipuan" class="flex items-start gap-2.5 p-3 rounded-xl bg-orange-500/15 border border-orange-400/30 text-xs text-orange-100 leading-snug">
           <svg class="w-4 h-4 text-ethos-orange flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
           <span>
-            <strong class="text-white">Anti-Penipuan:</strong> Seluruh proses registrasi <strong>100% GRATIS</strong>. Tidak ada pungutan biaya, suap, maupun perantara.
+            <strong class="text-white">Anti-Penipuan:</strong> Pendaftaran <strong>100% GRATIS</strong> tanpa biaya, suap, maupun perantara.
           </span>
         </div>
       </div>
@@ -428,6 +460,85 @@
     const uploadProgressNote = document.getElementById('uploadProgressNote');
 
     document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // =========================================================================
+    // PRODUCT SHOWCASE SLIDER (OPSI 1)
+    // =========================================================================
+    const PRODUCT_SLIDES = [
+      { src: 'assets/etawaku.jpg', title: 'Etawaku Platinum', desc: 'Susu Kambing Etawa & Krim Bubuk' },
+      { src: 'assets/etawalin.jpg', title: 'Etawalin', desc: 'Herbal Susu Kambing untuk Sendi' },
+      { src: 'assets/freshmag.png', title: 'Freshmag', desc: 'Madu Herbal Kesehatan Lambung' },
+      { src: 'assets/zymuno.jpg', title: 'Zymuno', desc: 'Madu Herbal Daya Tahan Tubuh' },
+      { src: 'assets/fresh-vision.jpg', title: 'Fresh Vision', desc: 'Suplemen Herbal Kesehatan Mata' },
+      { src: 'assets/glutafield.jpg', title: 'Glutafield', desc: 'Minuman Serealia Beras Merah & Hitam' },
+      { src: 'assets/etawaherb.jpg', title: 'Etawaherb', desc: 'Susu Kambing & Ekstrak Daun Kelor' },
+      { src: 'assets/20mefree.jpg', title: '20MEFREE', desc: 'Rangkaian Produk Perawatan Kulit' }
+    ];
+
+    const productShowcase = document.getElementById('productShowcase');
+    const slideImage = document.getElementById('slideImage');
+    const slideTitle = document.getElementById('slideTitle');
+    const slideDesc = document.getElementById('slideDesc');
+    const slideDots = document.getElementById('slideDots');
+    const prevSlideBtn = document.getElementById('prevSlideBtn');
+    const nextSlideBtn = document.getElementById('nextSlideBtn');
+
+    let currentSlide = 0;
+    let slideTimer = null;
+
+    function renderDots() {
+      slideDots.innerHTML = '';
+      PRODUCT_SLIDES.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Slide ${idx + 1}`);
+        dot.className = idx === currentSlide
+          ? 'h-1.5 w-5 rounded-full bg-ethos-orange transition-all'
+          : 'h-1.5 w-1.5 rounded-full bg-white/35 hover:bg-white/60 transition-all';
+        dot.addEventListener('click', () => {
+          goToSlide(idx);
+          restartSlideTimer();
+        });
+        slideDots.appendChild(dot);
+      });
+    }
+
+    function goToSlide(index) {
+      currentSlide = (index + PRODUCT_SLIDES.length) % PRODUCT_SLIDES.length;
+      const item = PRODUCT_SLIDES[currentSlide];
+      slideImage.classList.add('opacity-0');
+      setTimeout(() => {
+        slideImage.src = item.src;
+        slideImage.alt = item.title;
+        slideTitle.textContent = item.title;
+        slideDesc.textContent = item.desc;
+        slideImage.classList.remove('opacity-0');
+      }, 150);
+      renderDots();
+    }
+
+    function restartSlideTimer() {
+      if (slideTimer) clearInterval(slideTimer);
+      slideTimer = setInterval(() => goToSlide(currentSlide + 1), 3500);
+    }
+
+    prevSlideBtn.addEventListener('click', () => {
+      goToSlide(currentSlide - 1);
+      restartSlideTimer();
+    });
+
+    nextSlideBtn.addEventListener('click', () => {
+      goToSlide(currentSlide + 1);
+      restartSlideTimer();
+    });
+
+    productShowcase.addEventListener('mouseenter', () => {
+      if (slideTimer) clearInterval(slideTimer);
+    });
+    productShowcase.addEventListener('mouseleave', restartSlideTimer);
+
+    renderDots();
+    restartSlideTimer();
 
     let validatedFile = null;
     let isSubmitting = false;
