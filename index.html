@@ -52,7 +52,7 @@
 
   <!-- CORPORATE NAVBAR (POSISI MENU SEPERTI EPROC.SIDOMUNCUL.CO.ID) -->
   <header class="sticky top-0 z-40 bg-white border-b border-slate-200">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="h-16 flex items-center justify-between gap-4">
         <!-- Brand Logo -->
         <a href="#registrasi" data-tab="registrasi" class="nav-tab-trigger flex items-center gap-3">
@@ -65,6 +65,9 @@
         <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
           <button type="button" data-tab="registrasi" class="nav-tab-btn px-3.5 py-2 rounded-lg transition text-ethos-blue bg-ethos-sky font-bold">
             Registrasi Vendor
+          </button>
+          <button type="button" data-tab="tender" class="nav-tab-btn px-3.5 py-2 rounded-lg transition text-slate-600 hover:text-ethos-navy hover:bg-slate-100">
+            Tender
           </button>
           <button type="button" data-tab="prosedur" class="nav-tab-btn px-3.5 py-2 rounded-lg transition text-slate-600 hover:text-ethos-navy hover:bg-slate-100">
             Syarat &amp; Prosedur
@@ -90,22 +93,25 @@
         <button type="button" data-tab="registrasi" class="nav-tab-btn px-3 py-2 rounded-lg text-left text-ethos-blue bg-ethos-sky font-bold">
           Registrasi Vendor
         </button>
+        <button type="button" data-tab="tender" class="nav-tab-btn px-3 py-2 rounded-lg text-left text-slate-600 hover:bg-slate-100">
+          Tender
+        </button>
         <button type="button" data-tab="prosedur" class="nav-tab-btn px-3 py-2 rounded-lg text-left text-slate-600 hover:bg-slate-100">
           Syarat &amp; Prosedur
         </button>
         <button type="button" data-tab="kebijakan" class="nav-tab-btn px-3 py-2 rounded-lg text-left text-slate-600 hover:bg-slate-100">
           Kebijakan Seleksi
         </button>
-        <button type="button" data-tab="kontak" class="nav-tab-btn px-3 py-2 rounded-lg text-left text-slate-600 hover:bg-slate-100">
+        <button type="button" data-tab="kontak" class="nav-tab-btn col-span-2 px-3 py-2 rounded-lg text-left text-slate-600 hover:bg-slate-100">
           Kontak
         </button>
       </div>
     </div>
   </header>
 
-  <!-- CENTERED PORTAL CONTENT -->
-  <main class="flex-1 flex items-center justify-center px-4 py-7 sm:py-9">
-    <div class="w-full max-w-2xl">
+  <!-- WIDE PORTAL CONTENT (PROPORSIONAL DENGAN NAVBAR & FOOTER) -->
+  <main class="flex-1 py-6 sm:py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- ===================================================================== -->
       <!-- TAB 1: REGISTRASI VENDOR (DEFAULT VIEW)                               -->
@@ -211,7 +217,7 @@
             <div id="formAlertText" class="font-medium"></div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
               <label for="namaPerusahaan" id="labelNamaPerusahaan" class="block text-xs font-bold text-slate-700 mb-1">
                 Nama Perusahaan <span class="text-red-500">*</span>
@@ -379,7 +385,62 @@
       </section>
 
       <!-- ===================================================================== -->
-      <!-- TAB 2: SYARAT & PROSEDUR                                              -->
+      <!-- TAB 2: PENGUMUMAN TENDER                                              -->
+      <!-- ===================================================================== -->
+      <section id="tab-tender" class="tab-panel hidden bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="border-t-4 border-t-ethos-blue px-6 pt-5 pb-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-bold text-ethos-navy">Pengumuman Tender &amp; Pengadaan Terbuka</h1>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Daftar kebutuhan pengadaan barang &amp; jasa aktif PT Etos Kreatif Indonesia.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              type="search"
+              id="tenderSearch"
+              placeholder="Cari paket pengadaan..."
+              class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-ethos-blue/25 focus:border-ethos-blue outline-none"
+            />
+            <select id="tenderStatusFilter" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-ethos-blue/25 focus:border-ethos-blue outline-none">
+              <option value="ALL">Semua Status</option>
+              <option value="Dibuka">Dibuka</option>
+              <option value="Evaluasi">Evaluasi</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-6 space-y-4">
+          <div class="overflow-x-auto border border-slate-200 rounded-lg">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-ethos-navy">
+                  <th class="py-3 px-4 font-bold">Kode</th>
+                  <th class="py-3 px-4 font-bold">Paket Pengadaan</th>
+                  <th class="py-3 px-4 font-bold">Kategori Usaha</th>
+                  <th class="py-3 px-4 font-bold">Batas Akhir</th>
+                  <th class="py-3 px-4 font-bold">Status</th>
+                  <th class="py-3 px-4 font-bold text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tenderTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <div class="rounded-lg bg-ethos-sky border border-sky-200 p-3.5 text-xs text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span>
+              <strong class="text-ethos-navy">Catatan:</strong> Daftar di atas adalah contoh jadwal tender. Data ini dapat disinkronkan langsung dari tab <em>Tenders</em> di Google Sheets apabila diperlukan.
+            </span>
+            <button type="button" data-tab="registrasi" class="nav-tab-trigger text-ethos-blue font-bold hover:underline flex-shrink-0 text-left">
+              Registrasi Vendor &rarr;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 3: SYARAT & PROSEDUR                                              -->
       <!-- ===================================================================== -->
       <section id="tab-prosedur" class="tab-panel hidden bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="border-t-4 border-t-ethos-blue px-6 pt-5 pb-4 border-b border-slate-100">
@@ -387,7 +448,7 @@
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Kelengkapan dokumen dikemas dalam 1 file arsip <strong>.ZIP</strong> (maks. 25 MB).</p>
         </div>
         <div class="p-6 space-y-5 text-sm text-slate-700">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
               <h2 class="font-bold text-ethos-navy mb-2">A. Vendor Badan Usaha (PT / CV)</h2>
               <ul class="space-y-1.5 text-xs text-slate-600 list-disc pl-4">
@@ -473,7 +534,7 @@
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Informasi resmi tim pengadaan dan kanal pelaporan anti-penipuan.</p>
         </div>
         <div class="p-6 space-y-5 text-sm text-slate-700">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <div class="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-1.5">
               <h2 class="font-bold text-ethos-navy">Kantor Pusat (Head Office)</h2>
               <p class="text-xs text-slate-600 leading-relaxed">
@@ -521,7 +582,7 @@
 
   <!-- FOOTER DENGAN EMBED GOOGLE MAPS -->
   <footer class="bg-white border-t border-slate-200 mt-auto">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
         <!-- Info Perusahaan -->
         <div class="md:col-span-6 space-y-2 text-xs text-slate-600">
@@ -617,6 +678,106 @@
     mobileMenuBtn.addEventListener('click', () => {
       mobileMenu.classList.toggle('hidden');
     });
+
+    // Tender Announcement List & Filter
+    const TENDER_LIST = [
+      {
+        code: 'TND-2026-01',
+        title: 'Pengadaan Kemasan Folding Box & Label Produk Herbal Q1',
+        category: 'Kemasan & Percetakan (Packaging)',
+        deadline: '25 Des 2026',
+        status: 'Dibuka'
+      },
+      {
+        code: 'TND-2026-02',
+        title: 'Pengadaan Bahan Baku Ekstrak Herbal & Madu Curah',
+        category: 'Pengadaan Bahan Baku & Material',
+        deadline: '30 Des 2026',
+        status: 'Dibuka'
+      },
+      {
+        code: 'TND-2026-03',
+        title: 'Jasa Pengiriman & Distribusi Logistik Wilayah Jawa–Sumatera',
+        category: 'Logistik, Ekspedisi & Transportasi',
+        deadline: '05 Jan 2027',
+        status: 'Dibuka'
+      },
+      {
+        code: 'TND-2026-04',
+        title: 'Pemeliharaan & Kalibrasi Mesin Filling Sachet Otomatis',
+        category: 'Mesin, Suku Cadang & Peralatan Industri',
+        deadline: '18 Des 2026',
+        status: 'Evaluasi'
+      }
+    ];
+
+    const tenderTableBody = document.getElementById('tenderTableBody');
+    const tenderSearch = document.getElementById('tenderSearch');
+    const tenderStatusFilter = document.getElementById('tenderStatusFilter');
+
+    function renderTenders() {
+      const keyword = (tenderSearch.value || '').toLowerCase().trim();
+      const statusFilter = tenderStatusFilter.value;
+
+      const filtered = TENDER_LIST.filter((item) => {
+        const matchKeyword =
+          item.code.toLowerCase().includes(keyword) ||
+          item.title.toLowerCase().includes(keyword) ||
+          item.category.toLowerCase().includes(keyword);
+        const matchStatus = statusFilter === 'ALL' || item.status === statusFilter;
+        return matchKeyword && matchStatus;
+      });
+
+      if (filtered.length === 0) {
+        tenderTableBody.innerHTML =
+          '<tr><td colspan="6" class="py-6 px-4 text-center text-slate-500 text-xs">Tidak ada paket tender yang sesuai filter.</td></tr>';
+        return;
+      }
+
+      tenderTableBody.innerHTML = filtered
+        .map((item) => {
+          const badgeClass =
+            item.status === 'Dibuka'
+              ? 'bg-ethos-sky text-ethos-blueDark border-sky-200'
+              : item.status === 'Evaluasi'
+              ? 'bg-ethos-orangeBg text-ethos-orangeDark border-orange-200'
+              : 'bg-slate-100 text-slate-600 border-slate-200';
+
+          const actionHtml =
+            item.status === 'Dibuka'
+              ? `<button type="button" data-register-category="${item.category}" class="tender-register-btn px-3 py-1.5 rounded-lg bg-ethos-blue hover:bg-ethos-blueDark text-white text-xs font-bold transition">Daftar</button>`
+              : '<span class="text-xs text-slate-400">Ditutup</span>';
+
+          return `
+            <tr class="hover:bg-slate-50/70">
+              <td class="py-3 px-4 font-bold text-ethos-navy whitespace-nowrap">${item.code}</td>
+              <td class="py-3 px-4 font-medium text-slate-800">${item.title}</td>
+              <td class="py-3 px-4 text-slate-600">${item.category}</td>
+              <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${item.deadline}</td>
+              <td class="py-3 px-4 whitespace-nowrap">
+                <span class="inline-block px-2.5 py-0.5 rounded-full border text-xs font-bold ${badgeClass}">${item.status}</span>
+              </td>
+              <td class="py-3 px-4 text-right whitespace-nowrap">${actionHtml}</td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('.tender-register-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-register-category');
+          const selectEl = document.getElementById('kategoriUsaha');
+          if (selectEl && cat) {
+            selectEl.value = cat;
+          }
+          switchTab('registrasi');
+        });
+      });
+    }
+
+    tenderSearch.addEventListener('input', renderTenders);
+    tenderStatusFilter.addEventListener('change', renderTenders);
+    renderTenders();
 
     // Jenis Vendor Toggle (Badan Usaha vs Individu)
     const vendorTypeRadios = document.querySelectorAll('input[name="jenisVendor"]');
