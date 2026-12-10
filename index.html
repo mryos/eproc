@@ -73,7 +73,7 @@
             Syarat &amp; Prosedur
           </button>
           <button type="button" data-tab="kebijakan" class="nav-tab-btn px-3.5 py-2 rounded-lg transition text-slate-600 hover:text-ethos-navy hover:bg-slate-100">
-            Kebijakan Seleksi
+            Anti-Gratifikasi &amp; Kebijakan
           </button>
           <button type="button" data-tab="kontak" class="nav-tab-btn px-3.5 py-2 rounded-lg transition text-slate-600 hover:text-ethos-navy hover:bg-slate-100">
             Kontak
@@ -100,7 +100,7 @@
           Syarat &amp; Prosedur
         </button>
         <button type="button" data-tab="kebijakan" class="nav-tab-btn px-3 py-2 rounded-lg text-left text-slate-600 hover:bg-slate-100">
-          Kebijakan Seleksi
+          Anti-Gratifikasi &amp; Kebijakan
         </button>
         <button type="button" data-tab="kontak" class="nav-tab-btn col-span-2 px-3 py-2 rounded-lg text-left text-slate-600 hover:bg-slate-100">
           Kontak
@@ -193,20 +193,32 @@
             </div>
           </div>
 
-          <!-- Dynamic Syarat Dokumen & Anti-Penipuan Strip -->
-          <div class="rounded-lg bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-600 space-y-1.5">
-            <p id="syaratRingkasBadanUsaha">
-              <strong class="text-ethos-navy">Dokumen Wajib (.ZIP, Maks. 25 MB):</strong> Akta Pendirian, Akta Perubahan Terakhir (+ SK Kemenkumham), NIB (OSS RBA &amp; KBLI), NPWP Badan &amp; SPPKP (jika PKP), Company Profile, serta KTP Direktur/PIC.
-            </p>
-            <p id="syaratRingkasIndividu" class="hidden">
-              <strong class="text-ethos-navy">Dokumen Wajib (.ZIP, Maks. 25 MB):</strong> Cukup lampirkan scan/foto <strong>KTP</strong> yang masih berlaku dan <strong>NPWP Pribadi</strong> (opsional: portofolio / NIB perorangan jika ada).
-            </p>
-            <p class="text-slate-600">
-              <strong class="text-ethos-orangeDark">Anti-Penipuan &amp; Kebijakan:</strong> Registrasi <strong>100% GRATIS</strong> dan mengutamakan sumber langsung.
-              <button type="button" data-tab="kebijakan" class="nav-tab-trigger text-ethos-blue hover:underline font-bold ml-1">
-                Baca Kebijakan Seleksi &rarr;
-              </button>
-            </p>
+          <!-- 2-Column Visual Callout: Syarat Dokumen & Anti-Gratifikasi -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="rounded-lg bg-slate-50 border border-slate-200 p-3.5 text-slate-600">
+              <p id="syaratRingkasBadanUsaha">
+                <strong class="text-ethos-navy block mb-0.5">Kelengkapan Dokumen (.ZIP, Maks. 25 MB)</strong>
+                Akta Pendirian, Akta Perubahan Terakhir (+ SK Kemenkumham), NIB (OSS RBA &amp; KBLI), NPWP Badan &amp; SPPKP, Company Profile, serta KTP Direktur/PIC.
+              </p>
+              <p id="syaratRingkasIndividu" class="hidden">
+                <strong class="text-ethos-navy block mb-0.5">Kelengkapan Dokumen (.ZIP, Maks. 25 MB)</strong>
+                Cukup lampirkan scan/foto <strong>KTP</strong> yang masih berlaku dan <strong>NPWP Pribadi</strong> (opsional: portofolio / NIB perorangan jika ada).
+              </p>
+            </div>
+
+            <div class="rounded-lg bg-ethos-orangeBg border border-orange-200 border-l-4 border-l-ethos-orange p-3.5 text-slate-700 flex flex-col justify-between gap-1.5">
+              <div>
+                <strong class="text-ethos-orangeDark block mb-0.5">Aturan Anti-Gratifikasi &amp; 100% Gratis</strong>
+                <p>
+                  Pendaftaran bebas biaya &amp; tanpa perantara. Dilarang keras memberi uang, hadiah, parsel, komisi, atau imbalan dalam bentuk apa pun.
+                </p>
+              </div>
+              <div>
+                <button type="button" data-tab="kebijakan" class="nav-tab-trigger text-ethos-blue hover:underline font-bold">
+                  Lihat Aturan Lengkap &amp; Pakta Integritas &rarr;
+                </button>
+              </div>
+            </div>
           </div>
 
           <!-- Global Form Alert -->
@@ -217,7 +229,7 @@
             <div id="formAlertText" class="font-medium"></div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label for="namaPerusahaan" id="labelNamaPerusahaan" class="block text-xs font-bold text-slate-700 mb-1">
                 Nama Perusahaan <span class="text-red-500">*</span>
@@ -357,12 +369,18 @@
           </div>
 
           <!-- Pakta Integritas -->
-          <label class="flex items-start gap-2 cursor-pointer">
-            <input type="checkbox" id="paktaIntegritas" required class="mt-0.5 w-4 h-4 text-ethos-blue border-slate-300 rounded focus:ring-ethos-blue" />
-            <span class="text-xs text-slate-600 leading-relaxed">
-              Saya menyatakan seluruh data &amp; dokumen yang diunggah benar, sah, dan mematuhi Kebijakan Seleksi Pemasok serta komitmen anti-suap &amp; anti-gratifikasi.
-            </span>
-          </label>
+          <div class="flex items-start gap-2.5 p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <input type="checkbox" id="paktaIntegritas" required class="mt-0.5 w-4 h-4 text-ethos-blue border-slate-300 rounded focus:ring-ethos-blue cursor-pointer" />
+            <div class="text-xs text-slate-600 leading-relaxed">
+              <label for="paktaIntegritas" class="cursor-pointer">
+                Saya menyatakan seluruh data &amp; dokumen yang diunggah benar dan sah, serta berkomitmen mematuhi
+              </label>
+              <button type="button" data-tab="kebijakan" class="nav-tab-trigger text-ethos-blue hover:underline font-bold">
+                Aturan Anti-Gratifikasi, Anti-Suap, Benturan Kepentingan, &amp; Kebijakan Seleksi Pemasok
+              </button>
+              <span>PT Etos Kreatif Indonesia.</span>
+            </div>
+          </div>
 
           <!-- Submit Button -->
           <div class="pt-1">
@@ -448,7 +466,7 @@
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Kelengkapan dokumen dikemas dalam 1 file arsip <strong>.ZIP</strong> (maks. 25 MB).</p>
         </div>
         <div class="p-6 space-y-5 text-sm text-slate-700">
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
               <h2 class="font-bold text-ethos-navy mb-2">A. Vendor Badan Usaha (PT / CV)</h2>
               <ul class="space-y-1.5 text-xs text-slate-600 list-disc pl-4">
@@ -489,37 +507,95 @@
       </section>
 
       <!-- ===================================================================== -->
-      <!-- TAB 3: KEBIJAKAN SELEKSI PEMASOK / VENDOR                              -->
+      <!-- TAB 4: TATA KELOLA, ANTI-GRATIFIKASI & KEBIJAKAN SELEKSI              -->
       <!-- ===================================================================== -->
       <section id="tab-kebijakan" class="tab-panel hidden bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="border-t-4 border-t-ethos-blue px-6 pt-5 pb-4 border-b border-slate-100">
-          <h1 class="text-xl font-bold text-ethos-navy">Kebijakan Seleksi Pemasok &amp; Vendor</h1>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Komitmen tata kelola pengadaan yang objektif, transparan, dan profesional.</p>
+        <div class="border-t-4 border-t-ethos-blue px-6 pt-5 pb-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h1 class="text-xl font-bold text-ethos-navy">Aturan Anti-Gratifikasi, Pakta Integritas &amp; Kebijakan Seleksi</h1>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Standar etika bisnis dan tata kelola pengadaan bersih PT Etos Kreatif Indonesia.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-ethos-orangeBg text-ethos-orangeDark text-xs font-bold">Zero Tolerance</span>
         </div>
-        <div class="p-6 space-y-4 text-sm text-slate-700 leading-relaxed">
-          <p>
-            Kebijakan seleksi pemasok ini ditetapkan untuk memastikan <strong>PT Etos Kreatif Indonesia</strong> memperoleh barang dan jasa yang diperlukan secara tepat guna dengan memenuhi tiga pilar utama:
-          </p>
-          <ul class="space-y-1.5 text-slate-600 list-disc pl-5">
-            <li><strong>Harga yang kompetitif</strong> serta struktur penawaran yang transparan.</li>
-            <li><strong>Kualitas produk atau jasa</strong> yang memenuhi standar mutu dan spesifikasi perusahaan.</li>
-            <li><strong>Pelayanan dan ketepatan pengiriman</strong> yang andal serta berkelanjutan.</li>
-          </ul>
 
-          <div class="rounded-lg bg-ethos-sky border border-sky-200 p-4 space-y-2 text-xs sm:text-sm">
-            <h2 class="font-bold text-ethos-navy">Prinsip Utama Pemilihan Mitra</h2>
-            <p class="text-slate-700">
-              Pemilihan pemasok dilakukan berdasarkan pertimbangan yang <strong>objektif dan terukur</strong> sesuai kebutuhan nyata perusahaan. Dalam proses seleksi, perusahaan <strong>mengutamakan pemasok yang merupakan sumber langsung</strong> (produsen, principal, atau distributor resmi) dan bukan melalui perantara.
-            </p>
+        <div class="p-6 space-y-5 text-sm text-slate-700">
+          <!-- 2x2 Compliance Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- 1. Anti-Gratifikasi & Anti-Suap -->
+            <div class="p-4 rounded-xl border border-orange-200 bg-ethos-orangeBg/60 space-y-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-ethos-orange text-white flex items-center justify-center flex-shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+                  </svg>
+                </div>
+                <h2 class="font-bold text-ethos-navy text-sm">1. Aturan Anti-Gratifikasi &amp; Anti-Suap</h2>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
+                <li>Vendor <strong>dilarang keras</strong> menawarkan atau memberikan uang, komisi, <em>kickback</em>, hadiah, parsel/bingkisan hari raya, jamuan, maupun fasilitas apa pun kepada karyawan atau panitia pengadaan.</li>
+                <li>Segala bentuk gratifikasi yang terbukti terjadi mengakibatkan <strong>diskualifikasi otomatis</strong> dan pemutusan hubungan kemitraan (<em>blacklist</em>).</li>
+              </ul>
+            </div>
+
+            <!-- 2. 100% Gratis & Anti-Penipuan -->
+            <div class="p-4 rounded-xl border border-sky-200 bg-ethos-sky/60 space-y-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-ethos-blue text-white flex items-center justify-center flex-shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <h2 class="font-bold text-ethos-navy text-sm">2. Bebas Biaya (100% Gratis) &amp; Anti-Penipuan</h2>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
+                <li>Proses registrasi vendor, verifikasi prakualifikasi, hingga partisipasi tender <strong>tidak dipungut biaya apa pun</strong>.</li>
+                <li>Waspada penipuan berkedok biaya administrasi, jaminan tender pribadi, atau Purchase Order (PO) palsu yang bukan berasal dari kanal resmi <code>@ethos.co.id</code>.</li>
+              </ul>
+            </div>
+
+            <!-- 3. Pakta Integritas & Benturan Kepentingan -->
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-ethos-navy text-white flex items-center justify-center flex-shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+                <h2 class="font-bold text-ethos-navy text-sm">3. Pakta Integritas &amp; Benturan Kepentingan</h2>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
+                <li>Seluruh dokumen legalitas wajib <strong>asli, sah, dan akurat</strong>. Pemalsuan dokumen akan diproses sesuai ketentuan hukum yang berlaku.</li>
+                <li>Dilarang melakukan persekongkolan harga (<em>bid rigging</em>) dengan sesama peserta dan wajib mendeklarasikan bila ada hubungan keluarga/afiliasi dengan internal perusahaan.</li>
+              </ul>
+            </div>
+
+            <!-- 4. Kebijakan Seleksi Pemasok -->
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-ethos-navy text-white flex items-center justify-center flex-shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <h2 class="font-bold text-ethos-navy text-sm">4. Kebijakan Seleksi Pemasok</h2>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
+                <li>Evaluasi dilakukan secara <strong>objektif &amp; profesional</strong> berdasarkan harga kompetitif, kualitas sesuai standar mutu, dan ketepatan pengiriman.</li>
+                <li>Perusahaan <strong>mengutamakan pemasok sumber langsung</strong> (produsen, <em>principal</em>, atau distributor resmi), bukan melalui perantara/calo.</li>
+              </ul>
+            </div>
           </div>
 
-          <div class="rounded-lg bg-ethos-orangeBg border border-orange-200 p-4 text-xs sm:text-sm text-slate-700">
-            <strong class="text-ethos-orangeDark">Integritas &amp; Anti-Penipuan:</strong> Seluruh proses registrasi vendor mandiri dan seleksi prakualifikasi tidak dipungut biaya apa pun (<strong>100% GRATIS</strong>). Perusahaan melarang keras segala bentuk suap, gratifikasi, maupun pungutan liar.
-          </div>
-
-          <div class="pt-1">
-            <button type="button" data-tab="registrasi" class="nav-tab-trigger px-5 py-2.5 rounded-lg bg-ethos-blue hover:bg-ethos-blueDark text-white font-bold text-sm transition">
-              Lanjut ke Pendaftaran Vendor
+          <!-- Whistleblowing Bar -->
+          <div class="rounded-xl bg-ethos-navy text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="space-y-0.5">
+              <strong class="text-sm text-ethos-orange block">Kanal Pelaporan Pelanggaran (Whistleblowing System)</strong>
+              <p class="text-sky-100/90">
+                Jika menemukan permintaan suap, gratifikasi, atau pungutan liar, laporkan segera ke <strong class="text-white">corporatesecretary@ethos.co.id</strong>. Kerahasiaan identitas pelapor dijamin.
+              </p>
+            </div>
+            <button type="button" data-tab="registrasi" class="nav-tab-trigger px-4 py-2.5 rounded-lg bg-ethos-blue hover:bg-ethos-blueDark text-white font-bold flex-shrink-0 transition">
+              Setuju &amp; Lanjut Daftar &rarr;
             </button>
           </div>
         </div>
@@ -534,7 +610,7 @@
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Informasi resmi tim pengadaan dan kanal pelaporan anti-penipuan.</p>
         </div>
         <div class="p-6 space-y-5 text-sm text-slate-700">
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-1.5">
               <h2 class="font-bold text-ethos-navy">Kantor Pusat (Head Office)</h2>
               <p class="text-xs text-slate-600 leading-relaxed">
