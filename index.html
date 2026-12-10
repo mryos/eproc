@@ -171,53 +171,35 @@
         </div>
 
         <!-- Form Area -->
-        <form id="vendorForm" class="p-6 space-y-4" novalidate>
-          <!-- Jenis Vendor Toggle -->
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">
-              Jenis Vendor <span class="text-red-500">*</span>
-            </label>
-            <div class="grid grid-cols-2 gap-2.5">
-              <label class="cursor-pointer">
-                <input type="radio" name="jenisVendor" value="Badan Usaha" checked class="peer sr-only" />
-                <div class="px-3.5 py-2.5 rounded-lg border border-slate-300 text-center text-xs sm:text-sm font-bold text-slate-600 peer-checked:border-ethos-blue peer-checked:bg-ethos-sky peer-checked:text-ethos-navy transition">
-                  Badan Usaha (PT / CV)
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="jenisVendor" value="Vendor Individu" class="peer sr-only" />
-                <div class="px-3.5 py-2.5 rounded-lg border border-slate-300 text-center text-xs sm:text-sm font-bold text-slate-600 peer-checked:border-ethos-blue peer-checked:bg-ethos-sky peer-checked:text-ethos-navy transition">
-                  Vendor Individu / Perorangan
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <!-- 2-Column Visual Callout: Syarat Dokumen & Anti-Gratifikasi -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <div class="rounded-lg bg-slate-50 border border-slate-200 p-3.5 text-slate-600">
-              <p id="syaratRingkasBadanUsaha">
-                <strong class="text-ethos-navy block mb-0.5">Kelengkapan Dokumen (.ZIP, Maks. 25 MB)</strong>
-                Akta Pendirian, Akta Perubahan Terakhir (+ SK Kemenkumham), NIB (OSS RBA &amp; KBLI), NPWP Badan &amp; SPPKP, Company Profile, serta KTP Direktur/PIC.
-              </p>
-              <p id="syaratRingkasIndividu" class="hidden">
-                <strong class="text-ethos-navy block mb-0.5">Kelengkapan Dokumen (.ZIP, Maks. 25 MB)</strong>
-                Cukup lampirkan scan/foto <strong>KTP</strong> yang masih berlaku dan <strong>NPWP Pribadi</strong> (opsional: portofolio / NIB perorangan jika ada).
-              </p>
+        <form id="vendorForm" class="p-6 space-y-5" novalidate>
+          <!-- Top Bar: Compact Segmented Control + Slim Anti-Gratifikasi Link -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="text-xs font-bold text-slate-700">Jenis Vendor <span class="text-red-500">*</span></span>
+              <div class="inline-flex p-1 rounded-lg bg-slate-100 border border-slate-200">
+                <label class="cursor-pointer">
+                  <input type="radio" name="jenisVendor" value="Badan Usaha" checked class="peer sr-only" />
+                  <span class="block px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-600 peer-checked:bg-white peer-checked:text-ethos-blueDark peer-checked:shadow-xs transition">
+                    Badan Usaha (PT / CV)
+                  </span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="jenisVendor" value="Vendor Individu" class="peer sr-only" />
+                  <span class="block px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-600 peer-checked:bg-white peer-checked:text-ethos-blueDark peer-checked:shadow-xs transition">
+                    Vendor Individu / Perorangan
+                  </span>
+                </label>
+              </div>
             </div>
 
-            <div class="rounded-lg bg-ethos-orangeBg border border-orange-200 border-l-4 border-l-ethos-orange p-3.5 text-slate-700 flex flex-col justify-between gap-1.5">
-              <div>
-                <strong class="text-ethos-orangeDark block mb-0.5">Aturan Anti-Gratifikasi &amp; 100% Gratis</strong>
-                <p>
-                  Pendaftaran bebas biaya &amp; tanpa perantara. Dilarang keras memberi uang, hadiah, parsel, komisi, atau imbalan dalam bentuk apa pun.
-                </p>
-              </div>
-              <div>
-                <button type="button" data-tab="kebijakan" class="nav-tab-trigger text-ethos-blue hover:underline font-bold">
-                  Lihat Aturan Lengkap &amp; Pakta Integritas &rarr;
-                </button>
-              </div>
+            <div class="flex items-center gap-2 text-xs text-slate-600">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-ethos-orangeBg text-ethos-orangeDark font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-ethos-orange"></span>
+                Bebas Biaya &amp; Anti-Gratifikasi
+              </span>
+              <button type="button" data-tab="kebijakan" class="nav-tab-trigger text-ethos-blue hover:underline font-semibold">
+                Lihat Aturan &rarr;
+              </button>
             </div>
           </div>
 
@@ -325,11 +307,29 @@
             </div>
           </div>
 
-          <!-- Upload 1 File ZIP -->
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">
-              Upload Arsip Dokumen Legalitas (.ZIP, Maks. 25 MB) <span class="text-red-500">*</span>
-            </label>
+          <!-- Upload 1 File ZIP + Daftar Dokumen Chips -->
+          <div class="space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <label class="block text-xs font-bold text-slate-700">
+                Upload Arsip Dokumen Legalitas (.ZIP, Maks. 25 MB) <span class="text-red-500">*</span>
+              </label>
+              <span class="text-[11px] text-slate-500">Isi dokumen yang harus dikemas dalam 1 file .ZIP:</span>
+            </div>
+
+            <div id="syaratRingkasBadanUsaha" class="flex flex-wrap gap-1.5 text-[11px]">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">Akta Pendirian + SK</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">Akta Perubahan + SK</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">NIB (OSS RBA &amp; KBLI)</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">NPWP Badan &amp; SPPKP</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">Company Profile</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">KTP Direktur / PIC</span>
+            </div>
+
+            <div id="syaratRingkasIndividu" class="hidden flex-wrap gap-1.5 text-[11px]">
+              <span class="px-2.5 py-1 rounded-md bg-ethos-sky text-ethos-blueDark font-medium">KTP Berlaku</span>
+              <span class="px-2.5 py-1 rounded-md bg-ethos-sky text-ethos-blueDark font-medium">NPWP Pribadi</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-500">Opsional: NIB / Portofolio</span>
+            </div>
 
             <div id="dropzone" class="relative border border-dashed border-slate-300 bg-slate-50/70 rounded-lg p-3.5 text-center hover:border-ethos-blue hover:bg-ethos-sky/60 transition cursor-pointer">
               <input type="file" id="dokumenZip" name="dokumenZip" accept=".zip,application/zip,application/x-zip-compressed" class="hidden" />
@@ -586,13 +586,20 @@
             </div>
           </div>
 
-          <!-- Whistleblowing Bar -->
-          <div class="rounded-xl bg-ethos-navy text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-            <div class="space-y-0.5">
-              <strong class="text-sm text-ethos-orange block">Kanal Pelaporan Pelanggaran (Whistleblowing System)</strong>
-              <p class="text-sky-100/90">
-                Jika menemukan permintaan suap, gratifikasi, atau pungutan liar, laporkan segera ke <strong class="text-white">corporatesecretary@ethos.co.id</strong>. Kerahasiaan identitas pelapor dijamin.
-              </p>
+          <!-- Whistleblowing Bar (Background Putih Bersih) -->
+          <div class="rounded-xl bg-white border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs shadow-xs">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-ethos-orangeBg text-ethos-orangeDark flex items-center justify-center flex-shrink-0 border border-orange-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div class="space-y-0.5">
+                <strong class="text-sm text-ethos-navy block">Kanal Pelaporan Pelanggaran (Whistleblowing System)</strong>
+                <p class="text-slate-600 leading-relaxed">
+                  Jika menemukan permintaan suap, gratifikasi, atau pungutan liar, laporkan segera ke <a href="mailto:corporatesecretary@ethos.co.id" class="font-bold text-ethos-blue hover:underline">corporatesecretary@ethos.co.id</a>. Kerahasiaan identitas pelapor dijamin.
+                </p>
+              </div>
             </div>
             <button type="button" data-tab="registrasi" class="nav-tab-trigger px-4 py-2.5 rounded-lg bg-ethos-blue hover:bg-ethos-blueDark text-white font-bold flex-shrink-0 transition">
               Setuju &amp; Lanjut Daftar &rarr;
@@ -871,12 +878,16 @@
       const jenis = getSelectedVendorType();
       if (jenis === 'Vendor Individu') {
         syaratRingkasBadanUsaha.classList.add('hidden');
+        syaratRingkasBadanUsaha.classList.remove('flex');
         syaratRingkasIndividu.classList.remove('hidden');
+        syaratRingkasIndividu.classList.add('flex');
         labelNamaPerusahaan.innerHTML = 'Nama Lengkap / Usaha Perorangan <span class="text-red-500">*</span>';
         inputNamaPerusahaan.placeholder = 'Contoh: Budi Santoso / Toko Maju';
       } else {
         syaratRingkasIndividu.classList.add('hidden');
+        syaratRingkasIndividu.classList.remove('flex');
         syaratRingkasBadanUsaha.classList.remove('hidden');
+        syaratRingkasBadanUsaha.classList.add('flex');
         labelNamaPerusahaan.innerHTML = 'Nama Perusahaan <span class="text-red-500">*</span>';
         inputNamaPerusahaan.placeholder = 'PT Contoh Sejahtera';
       }
