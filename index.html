@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>e-Procurement | Registrasi Vendor Mandiri - PT Etos Kreatif Indonesia</title>
-  <meta name="description" content="Portal resmi registrasi vendor mandiri tahap prakualifikasi PT Etos Kreatif Indonesia. 100% gratis tanpa biaya." />
+  <meta name="description" content="Portal resmi registrasi vendor mandiri tahap prakualifikasi PT Etos Kreatif Indonesia." />
 
   <!-- Google Font: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,85 +48,80 @@
     }
   </style>
 </head>
-<body class="bg-[#f3f6f9] text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
-  <!-- CORPORATE NAVBAR (POSISI MENU SEPERTI EPROC.SIDOMUNCUL.CO.ID) -->
+  <!-- CORPORATE NAVBAR -->
   <header class="sticky top-0 z-40 bg-white border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="h-16 flex items-center justify-between gap-4">
         <!-- Brand Logo -->
         <a href="#registrasi" data-tab="registrasi" class="nav-tab-trigger flex items-center gap-3">
-          <img src="assets/logo-ethos.png" alt="PT Etos Kreatif Indonesia" class="h-8 sm:h-9 w-auto object-contain" />
-          <span class="hidden sm:inline-block h-6 w-px bg-slate-200"></span>
-          <span class="hidden sm:inline-block text-sm font-bold text-ethos-navy">e-Procurement</span>
+          <img src="assets/logo-ethos.png" alt="PT Etos Kreatif Indonesia" class="h-8 w-auto object-contain" />
+          <span class="hidden sm:inline-block h-5 w-px bg-slate-300"></span>
+          <span class="hidden sm:inline-block text-sm font-semibold text-ethos-navy tracking-tight">e-Procurement</span>
         </a>
 
-        <!-- Desktop Menu (Sejajar di Kanan) -->
-        <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
-          <button type="button" data-tab="registrasi" class="nav-tab-btn px-3.5 py-2 rounded-lg transition text-ethos-blue bg-ethos-sky font-bold">
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex items-center gap-6 h-16 text-sm">
+          <button type="button" data-tab="registrasi" class="nav-tab-btn h-full inline-flex items-center border-b-2 border-ethos-blue text-ethos-navy font-semibold transition">
             Registrasi Vendor
           </button>
-          <button type="button" data-tab="tender" class="nav-tab-btn px-3.5 py-2 rounded-lg transition text-slate-600 hover:text-ethos-navy hover:bg-slate-100">
+          <button type="button" data-tab="tender" class="nav-tab-btn h-full inline-flex items-center border-b-2 border-transparent text-slate-600 hover:text-ethos-navy transition">
             Tender
           </button>
-          <button type="button" data-tab="prosedur" class="nav-tab-btn px-3.5 py-2 rounded-lg transition text-slate-600 hover:text-ethos-navy hover:bg-slate-100">
+          <button type="button" data-tab="prosedur" class="nav-tab-btn h-full inline-flex items-center border-b-2 border-transparent text-slate-600 hover:text-ethos-navy transition">
             Syarat &amp; Prosedur
           </button>
-          <button type="button" data-tab="kebijakan" class="nav-tab-btn px-3.5 py-2 rounded-lg transition text-slate-600 hover:text-ethos-navy hover:bg-slate-100">
-            Anti-Gratifikasi &amp; Kebijakan
+          <button type="button" data-tab="kebijakan" class="nav-tab-btn h-full inline-flex items-center border-b-2 border-transparent text-slate-600 hover:text-ethos-navy transition">
+            Kebijakan &amp; Anti-Gratifikasi
           </button>
-          <button type="button" data-tab="kontak" class="nav-tab-btn px-3.5 py-2 rounded-lg transition text-slate-600 hover:text-ethos-navy hover:bg-slate-100">
+          <button type="button" data-tab="kontak" class="nav-tab-btn h-full inline-flex items-center border-b-2 border-transparent text-slate-600 hover:text-ethos-navy transition">
             Kontak
           </button>
         </nav>
 
         <!-- Mobile Menu Button -->
-        <button id="mobileMenuBtn" type="button" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="mobileMenuBtn" type="button" aria-label="Buka Menu" class="md:hidden p-2 rounded-md text-slate-600 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
       </div>
 
       <!-- Mobile Dropdown Menu -->
-      <div id="mobileMenu" class="hidden md:hidden pb-3 pt-2 border-t border-slate-100 grid grid-cols-2 gap-1.5 text-xs font-medium">
-        <button type="button" data-tab="registrasi" class="nav-tab-btn px-3 py-2 rounded-lg text-left text-ethos-blue bg-ethos-sky font-bold">
+      <div id="mobileMenu" class="hidden md:hidden pb-3 pt-2 border-t border-slate-100 flex flex-col gap-1 text-sm">
+        <button type="button" data-tab="registrasi" class="nav-tab-btn px-3 py-2 rounded-md text-left text-ethos-navy bg-slate-100 font-semibold">
           Registrasi Vendor
         </button>
-        <button type="button" data-tab="tender" class="nav-tab-btn px-3 py-2 rounded-lg text-left text-slate-600 hover:bg-slate-100">
+        <button type="button" data-tab="tender" class="nav-tab-btn px-3 py-2 rounded-md text-left text-slate-600 hover:bg-slate-50">
           Tender
         </button>
-        <button type="button" data-tab="prosedur" class="nav-tab-btn px-3 py-2 rounded-lg text-left text-slate-600 hover:bg-slate-100">
+        <button type="button" data-tab="prosedur" class="nav-tab-btn px-3 py-2 rounded-md text-left text-slate-600 hover:bg-slate-50">
           Syarat &amp; Prosedur
         </button>
-        <button type="button" data-tab="kebijakan" class="nav-tab-btn px-3 py-2 rounded-lg text-left text-slate-600 hover:bg-slate-100">
-          Anti-Gratifikasi &amp; Kebijakan
+        <button type="button" data-tab="kebijakan" class="nav-tab-btn px-3 py-2 rounded-md text-left text-slate-600 hover:bg-slate-50">
+          Kebijakan &amp; Anti-Gratifikasi
         </button>
-        <button type="button" data-tab="kontak" class="nav-tab-btn col-span-2 px-3 py-2 rounded-lg text-left text-slate-600 hover:bg-slate-100">
+        <button type="button" data-tab="kontak" class="nav-tab-btn px-3 py-2 rounded-md text-left text-slate-600 hover:bg-slate-50">
           Kontak
         </button>
       </div>
     </div>
   </header>
 
-  <!-- WIDE PORTAL CONTENT (PROPORSIONAL DENGAN NAVBAR & FOOTER) -->
+  <!-- MAIN PORTAL CONTENT -->
   <main class="flex-1 py-6 sm:py-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- ===================================================================== -->
       <!-- TAB 1: REGISTRASI VENDOR (DEFAULT VIEW)                               -->
       <!-- ===================================================================== -->
-      <section id="tab-registrasi" class="tab-panel bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="border-t-4 border-t-ethos-blue px-6 pt-5 pb-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h1 class="text-xl sm:text-2xl font-bold text-ethos-navy">Registrasi Vendor Mandiri</h1>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Pendaftaran tahap prakualifikasi rekanan PT Etos Kreatif Indonesia.
-            </p>
-          </div>
-          <span class="px-2.5 py-1 rounded-md bg-ethos-orangeBg text-ethos-orangeDark text-xs font-bold">
-            100% Gratis
-          </span>
+      <section id="tab-registrasi" class="tab-panel bg-white rounded-md border border-slate-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 bg-white">
+          <h1 class="text-lg sm:text-xl font-bold text-ethos-navy">Registrasi Vendor Mandiri</h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Formulir Prakualifikasi Rekanan &mdash; PT Etos Kreatif Indonesia
+          </p>
         </div>
 
         <!-- Success Result Panel -->
@@ -172,35 +167,17 @@
 
         <!-- Form Area -->
         <form id="vendorForm" class="p-6 space-y-5" novalidate>
-          <!-- Top Bar: Compact Segmented Control + Slim Anti-Gratifikasi Link -->
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-            <div class="flex flex-wrap items-center gap-3">
-              <span class="text-xs font-bold text-slate-700">Jenis Vendor <span class="text-red-500">*</span></span>
-              <div class="inline-flex p-1 rounded-lg bg-slate-100 border border-slate-200">
-                <label class="cursor-pointer">
-                  <input type="radio" name="jenisVendor" value="Badan Usaha" checked class="peer sr-only" />
-                  <span class="block px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-600 peer-checked:bg-white peer-checked:text-ethos-blueDark peer-checked:shadow-xs transition">
-                    Badan Usaha (PT / CV)
-                  </span>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="jenisVendor" value="Vendor Individu" class="peer sr-only" />
-                  <span class="block px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-600 peer-checked:bg-white peer-checked:text-ethos-blueDark peer-checked:shadow-xs transition">
-                    Vendor Individu / Perorangan
-                  </span>
-                </label>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2 text-xs text-slate-600">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-ethos-orangeBg text-ethos-orangeDark font-semibold">
-                <span class="w-1.5 h-1.5 rounded-full bg-ethos-orange"></span>
-                Bebas Biaya &amp; Anti-Gratifikasi
-              </span>
-              <button type="button" data-tab="kebijakan" class="nav-tab-trigger text-ethos-blue hover:underline font-semibold">
-                Lihat Aturan &rarr;
-              </button>
-            </div>
+          <!-- Jenis Vendor Radio (Standar Korporat) -->
+          <div class="flex flex-wrap items-center gap-5 pb-4 border-b border-slate-200">
+            <span class="text-xs font-semibold text-slate-700">Jenis Vendor <span class="text-red-600">*</span></span>
+            <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+              <input type="radio" name="jenisVendor" value="Badan Usaha" checked class="w-4 h-4 text-ethos-blue border-slate-300 focus:ring-ethos-blue" />
+              <span class="font-medium">Badan Usaha (PT / CV)</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+              <input type="radio" name="jenisVendor" value="Vendor Individu" class="w-4 h-4 text-ethos-blue border-slate-300 focus:ring-ethos-blue" />
+              <span class="font-medium">Vendor Individu / Perorangan</span>
+            </label>
           </div>
 
           <!-- Global Form Alert -->
@@ -211,7 +188,7 @@
             <div id="formAlertText" class="font-medium"></div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
               <label for="namaPerusahaan" id="labelNamaPerusahaan" class="block text-xs font-bold text-slate-700 mb-1">
                 Nama Perusahaan <span class="text-red-500">*</span>
@@ -307,96 +284,82 @@
             </div>
           </div>
 
-          <!-- Upload 1 File ZIP + Daftar Dokumen Chips -->
-          <div class="space-y-2">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <label class="block text-xs font-bold text-slate-700">
-                Upload Arsip Dokumen Legalitas (.ZIP, Maks. 25 MB) <span class="text-red-500">*</span>
-              </label>
-              <span class="text-[11px] text-slate-500">Isi dokumen yang harus dikemas dalam 1 file .ZIP:</span>
-            </div>
+          <!-- Upload 1 File ZIP -->
+          <div class="space-y-1.5">
+            <label class="block text-xs font-semibold text-slate-700">
+              Dokumen Legalitas (.ZIP, Maks. 25 MB) <span class="text-red-600">*</span>
+            </label>
 
-            <div id="syaratRingkasBadanUsaha" class="flex flex-wrap gap-1.5 text-[11px]">
-              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">Akta Pendirian + SK</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">Akta Perubahan + SK</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">NIB (OSS RBA &amp; KBLI)</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">NPWP Badan &amp; SPPKP</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">Company Profile</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">KTP Direktur / PIC</span>
-            </div>
+            <p id="syaratRingkasBadanUsaha" class="text-xs text-slate-500">
+              Isi arsip .ZIP: Akta Pendirian &amp; Perubahan Terakhir (+ SK Kemenkumham), NIB (OSS RBA &amp; KBLI), NPWP Badan &amp; SPPKP, Company Profile, dan KTP Direktur/PIC.
+            </p>
+            <p id="syaratRingkasIndividu" class="hidden text-xs text-slate-500">
+              Isi arsip .ZIP: Scan/foto <strong>KTP</strong> yang masih berlaku dan <strong>NPWP Pribadi</strong> (opsional: portofolio atau NIB perorangan).
+            </p>
 
-            <div id="syaratRingkasIndividu" class="hidden flex-wrap gap-1.5 text-[11px]">
-              <span class="px-2.5 py-1 rounded-md bg-ethos-sky text-ethos-blueDark font-medium">KTP Berlaku</span>
-              <span class="px-2.5 py-1 rounded-md bg-ethos-sky text-ethos-blueDark font-medium">NPWP Pribadi</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-500">Opsional: NIB / Portofolio</span>
-            </div>
-
-            <div id="dropzone" class="relative border border-dashed border-slate-300 bg-slate-50/70 rounded-lg p-3.5 text-center hover:border-ethos-blue hover:bg-ethos-sky/60 transition cursor-pointer">
+            <div id="dropzone" class="border border-slate-300 bg-white rounded-md px-4 py-3 hover:border-ethos-blue transition cursor-pointer">
               <input type="file" id="dokumenZip" name="dokumenZip" accept=".zip,application/zip,application/x-zip-compressed" class="hidden" />
 
-              <div id="dropzonePlaceholder" class="flex items-center justify-center gap-3">
-                <svg class="w-6 h-6 text-ethos-blue flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                </svg>
-                <div class="text-left">
-                  <p class="text-sm font-medium text-slate-700">Klik untuk pilih atau tarik file .ZIP ke sini</p>
-                  <p class="text-[11px] text-slate-500">Format wajib <strong class="text-ethos-blue">.ZIP</strong> &bull; Maksimal <strong class="text-ethos-blue">25 MB</strong> (dapat dibuka langsung di Google Drive)</p>
+              <div id="dropzonePlaceholder" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs text-slate-600">
+                  <span class="font-medium text-slate-800">Pilih atau jatuhkan file arsip <code>.zip</code> di sini</span>
+                  <span class="block text-[11px] text-slate-500 mt-0.5">Maksimal ukuran file 25 MB (dapat dibuka langsung melalui Google Drive)</span>
                 </div>
+                <span class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 flex-shrink-0">
+                  Pilih File .ZIP
+                </span>
               </div>
 
               <!-- Selected File Preview -->
-              <div id="filePreview" class="hidden items-center justify-between gap-3 bg-ethos-sky border border-sky-200 rounded-md p-2.5 text-left">
+              <div id="filePreview" class="hidden items-center justify-between gap-3 text-left">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="px-2 py-1 rounded bg-ethos-orange text-white font-bold text-[11px] flex-shrink-0">ZIP</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-ethos-navy font-bold text-[11px] flex-shrink-0">ZIP</span>
                   <div class="min-w-0">
-                    <p id="selectedFileName" class="text-sm font-bold text-slate-800 truncate"></p>
-                    <p id="selectedFileSize" class="text-xs text-ethos-blueDark font-medium"></p>
+                    <p id="selectedFileName" class="text-sm font-medium text-slate-800 truncate"></p>
+                    <p id="selectedFileSize" class="text-xs text-slate-500"></p>
                   </div>
                 </div>
-                <button type="button" id="removeFileBtn" class="px-2.5 py-1 text-xs font-bold text-red-700 bg-white hover:bg-red-50 rounded border border-red-200 flex-shrink-0 transition">
-                  Ganti
+                <button type="button" id="removeFileBtn" class="px-3 py-1 text-xs font-medium text-red-700 bg-white hover:bg-red-50 rounded border border-slate-300 flex-shrink-0 transition">
+                  Hapus
                 </button>
               </div>
             </div>
 
             <!-- File Error Message -->
-            <p id="fileErrorMsg" class="hidden mt-1.5 text-xs font-bold text-red-600 items-center gap-1.5">
-              <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
-              </svg>
+            <p id="fileErrorMsg" class="hidden mt-1 text-xs font-medium text-red-600 items-center gap-1.5">
               <span id="fileErrorText"></span>
             </p>
           </div>
 
           <!-- Pakta Integritas -->
-          <div class="flex items-start gap-2.5 p-3 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="flex items-start gap-2.5 pt-1">
             <input type="checkbox" id="paktaIntegritas" required class="mt-0.5 w-4 h-4 text-ethos-blue border-slate-300 rounded focus:ring-ethos-blue cursor-pointer" />
             <div class="text-xs text-slate-600 leading-relaxed">
               <label for="paktaIntegritas" class="cursor-pointer">
-                Saya menyatakan seluruh data &amp; dokumen yang diunggah benar dan sah, serta berkomitmen mematuhi
+                Saya menyatakan seluruh data dan dokumen yang diunggah benar serta menyetujui
               </label>
-              <button type="button" data-tab="kebijakan" class="nav-tab-trigger text-ethos-blue hover:underline font-bold">
-                Aturan Anti-Gratifikasi, Anti-Suap, Benturan Kepentingan, &amp; Kebijakan Seleksi Pemasok
+              <button type="button" data-tab="kebijakan" class="nav-tab-trigger text-ethos-blue hover:underline font-medium">
+                Kebijakan Seleksi, Anti-Gratifikasi, &amp; Pakta Integritas
               </button>
               <span>PT Etos Kreatif Indonesia.</span>
             </div>
           </div>
 
           <!-- Submit Button -->
-          <div class="pt-1">
+          <div class="pt-2">
             <button
               type="submit"
               id="submitBtn"
-              class="w-full py-3 px-5 rounded-lg bg-ethos-blue hover:bg-ethos-blueDark text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+              class="w-full sm:w-auto px-7 py-2.5 rounded-md bg-ethos-blue hover:bg-ethos-blueDark text-white font-semibold text-sm transition inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              <svg id="submitSpinner" class="hidden w-5 h-5 text-white spinner" fill="none" viewBox="0 0 24 24">
+              <svg id="submitSpinner" class="hidden w-4 h-4 text-white spinner" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
-              <span id="submitBtnText">Kirim Pendaftaran Vendor</span>
+              <span id="submitBtnText">Kirim Pendaftaran</span>
             </button>
-            <p id="uploadProgressNote" class="hidden text-center text-xs text-slate-500 mt-2">
-              Sedang mengunggah file .ZIP ke Google Drive, mohon jangan tutup halaman ini...
+            <p id="uploadProgressNote" class="hidden text-xs text-slate-500 mt-2">
+              Sedang mengunggah file .ZIP ke Google Drive, mohon tunggu...
             </p>
           </div>
         </form>
@@ -405,12 +368,12 @@
       <!-- ===================================================================== -->
       <!-- TAB 2: PENGUMUMAN TENDER                                              -->
       <!-- ===================================================================== -->
-      <section id="tab-tender" class="tab-panel hidden bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="border-t-4 border-t-ethos-blue px-6 pt-5 pb-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <section id="tab-tender" class="tab-panel hidden bg-white rounded-md border border-slate-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl font-bold text-ethos-navy">Pengumuman Tender &amp; Pengadaan Terbuka</h1>
+            <h1 class="text-lg sm:text-xl font-bold text-ethos-navy">Pengumuman Tender &amp; Pengadaan Terbuka</h1>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Daftar kebutuhan pengadaan barang &amp; jasa aktif PT Etos Kreatif Indonesia.
+              Daftar kebutuhan pengadaan barang dan jasa aktif PT Etos Kreatif Indonesia.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -418,9 +381,9 @@
               type="search"
               id="tenderSearch"
               placeholder="Cari paket pengadaan..."
-              class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-ethos-blue/25 focus:border-ethos-blue outline-none"
+              class="px-3 py-1.5 rounded-md border border-slate-300 text-xs focus:ring-2 focus:ring-ethos-blue/25 focus:border-ethos-blue outline-none"
             />
-            <select id="tenderStatusFilter" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-ethos-blue/25 focus:border-ethos-blue outline-none">
+            <select id="tenderStatusFilter" class="px-3 py-1.5 rounded-md border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-ethos-blue/25 focus:border-ethos-blue outline-none">
               <option value="ALL">Semua Status</option>
               <option value="Dibuka">Dibuka</option>
               <option value="Evaluasi">Evaluasi</option>
@@ -430,27 +393,27 @@
         </div>
 
         <div class="p-6 space-y-4">
-          <div class="overflow-x-auto border border-slate-200 rounded-lg">
+          <div class="overflow-x-auto border border-slate-200 rounded-md">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="bg-slate-50 border-b border-slate-200 text-ethos-navy">
-                  <th class="py-3 px-4 font-bold">Kode</th>
-                  <th class="py-3 px-4 font-bold">Paket Pengadaan</th>
-                  <th class="py-3 px-4 font-bold">Kategori Usaha</th>
-                  <th class="py-3 px-4 font-bold">Batas Akhir</th>
-                  <th class="py-3 px-4 font-bold">Status</th>
-                  <th class="py-3 px-4 font-bold text-right">Aksi</th>
+                  <th class="py-3 px-4 font-semibold">Kode</th>
+                  <th class="py-3 px-4 font-semibold">Paket Pengadaan</th>
+                  <th class="py-3 px-4 font-semibold">Kategori Usaha</th>
+                  <th class="py-3 px-4 font-semibold">Batas Akhir</th>
+                  <th class="py-3 px-4 font-semibold">Status</th>
+                  <th class="py-3 px-4 font-semibold text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody id="tenderTableBody" class="divide-y divide-slate-100"></tbody>
+              <tbody id="tenderTableBody" class="divide-y divide-slate-200"></tbody>
             </table>
           </div>
 
-          <div class="rounded-lg bg-ethos-sky border border-sky-200 p-3.5 text-xs text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="rounded-md bg-white border border-slate-200 p-3.5 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <span>
-              <strong class="text-ethos-navy">Catatan:</strong> Daftar di atas adalah contoh jadwal tender. Data ini dapat disinkronkan langsung dari tab <em>Tenders</em> di Google Sheets apabila diperlukan.
+              <strong class="text-ethos-navy">Keterangan:</strong> Daftar di atas merupakan contoh jadwal pengadaan dan dapat disinkronkan langsung dengan tab <em>Tenders</em> di Google Sheets.
             </span>
-            <button type="button" data-tab="registrasi" class="nav-tab-trigger text-ethos-blue font-bold hover:underline flex-shrink-0 text-left">
+            <button type="button" data-tab="registrasi" class="nav-tab-trigger text-ethos-blue font-semibold hover:underline flex-shrink-0 text-left">
               Registrasi Vendor &rarr;
             </button>
           </div>
@@ -460,16 +423,16 @@
       <!-- ===================================================================== -->
       <!-- TAB 3: SYARAT & PROSEDUR                                              -->
       <!-- ===================================================================== -->
-      <section id="tab-prosedur" class="tab-panel hidden bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="border-t-4 border-t-ethos-blue px-6 pt-5 pb-4 border-b border-slate-100">
-          <h1 class="text-xl font-bold text-ethos-navy">Syarat &amp; Prosedur Registrasi Rekanan</h1>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Kelengkapan dokumen dikemas dalam 1 file arsip <strong>.ZIP</strong> (maks. 25 MB).</p>
+      <section id="tab-prosedur" class="tab-panel hidden bg-white rounded-md border border-slate-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200">
+          <h1 class="text-lg sm:text-xl font-bold text-ethos-navy">Syarat &amp; Prosedur Registrasi Rekanan</h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Kelengkapan dokumen dikemas dalam 1 arsip <strong>.ZIP</strong> (maks. 25 MB).</p>
         </div>
         <div class="p-6 space-y-5 text-sm text-slate-700">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="p-4 rounded-md bg-white border border-slate-200">
               <h2 class="font-bold text-ethos-navy mb-2">A. Vendor Badan Usaha (PT / CV)</h2>
-              <ul class="space-y-1.5 text-xs text-slate-600 list-disc pl-4">
+              <ul class="space-y-1.5 text-xs text-slate-600 list-disc pl-4 leading-relaxed">
                 <li><strong>Akta Pendirian Perusahaan</strong> &amp; SK Kemenkumham.</li>
                 <li><strong>Akta Perubahan Terakhir</strong> &amp; SK (jika ada perubahan pengurus/saham).</li>
                 <li><strong>NIB (OSS RBA)</strong> aktif beserta lampiran KBLI sesuai bidang usaha.</li>
@@ -479,9 +442,9 @@
               </ul>
             </div>
 
-            <div class="p-4 rounded-lg bg-ethos-sky/60 border border-sky-200">
+            <div class="p-4 rounded-md bg-white border border-slate-200">
               <h2 class="font-bold text-ethos-navy mb-2">B. Vendor Individu / Perorangan</h2>
-              <ul class="space-y-1.5 text-xs text-slate-600 list-disc pl-4">
+              <ul class="space-y-1.5 text-xs text-slate-600 list-disc pl-4 leading-relaxed">
                 <li><strong>KTP (Kartu Tanda Penduduk)</strong> yang masih berlaku.</li>
                 <li><strong>NPWP Pribadi</strong> yang terdaftar dan terbaca jelas.</li>
                 <li><em>Opsional:</em> NIB Perorangan, portofolio hasil kerja, atau surat keterangan usaha jika tersedia.</li>
@@ -489,17 +452,17 @@
             </div>
           </div>
 
-          <div class="border-t border-slate-100 pt-4">
-            <h2 class="font-bold text-ethos-navy mb-2">Cara Pengemasan &amp; Verifikasi</h2>
-            <ol class="space-y-1.5 text-xs sm:text-sm text-slate-600 list-decimal pl-5">
-              <li>Masukkan seluruh dokumen PDF/foto yang rapi ke dalam satu folder lalu kompres menjadi <strong>1 file .ZIP</strong> (maks. 25 MB).</li>
-              <li>Unggah file <code>.zip</code> melalui tab <strong>Registrasi Vendor</strong>. File tersimpan aman dan dapat langsung dibaca/di-preview di Google Drive tim kami.</li>
-              <li>Email konfirmasi terkirim otomatis dengan status awal <strong>Menunggu Verifikasi</strong>.</li>
+          <div class="border-t border-slate-200 pt-4">
+            <h2 class="font-bold text-ethos-navy mb-2">Prosedur Pengemasan &amp; Verifikasi</h2>
+            <ol class="space-y-1.5 text-xs sm:text-sm text-slate-600 list-decimal pl-5 leading-relaxed">
+              <li>Masukkan seluruh dokumen PDF/scan yang jelas ke dalam satu folder lalu kompres menjadi <strong>1 file .ZIP</strong> (maks. 25 MB).</li>
+              <li>Unggah file <code>.zip</code> melalui tab <strong>Registrasi Vendor</strong>. Arsip tersimpan dan dapat langsung dibaca di Google Drive tim pengadaan.</li>
+              <li>Konfirmasi pendaftaran dikirimkan otomatis ke email terdaftar dengan status awal <strong>Menunggu Verifikasi</strong>.</li>
             </ol>
           </div>
 
           <div class="pt-1">
-            <button type="button" data-tab="registrasi" class="nav-tab-trigger px-5 py-2.5 rounded-lg bg-ethos-blue hover:bg-ethos-blueDark text-white font-bold text-sm transition">
+            <button type="button" data-tab="registrasi" class="nav-tab-trigger px-4 py-2 rounded-md bg-ethos-blue hover:bg-ethos-blueDark text-white font-semibold text-sm transition">
               Kembali ke Formulir Pendaftaran
             </button>
           </div>
@@ -507,118 +470,75 @@
       </section>
 
       <!-- ===================================================================== -->
-      <!-- TAB 4: TATA KELOLA, ANTI-GRATIFIKASI & KEBIJAKAN SELEKSI              -->
+      <!-- TAB 4: KEBIJAKAN & ANTI-GRATIFIKASI (DOKUMEN KORPORAT BERSIH)         -->
       <!-- ===================================================================== -->
-      <section id="tab-kebijakan" class="tab-panel hidden bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="border-t-4 border-t-ethos-blue px-6 pt-5 pb-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h1 class="text-xl font-bold text-ethos-navy">Aturan Anti-Gratifikasi, Pakta Integritas &amp; Kebijakan Seleksi</h1>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Standar etika bisnis dan tata kelola pengadaan bersih PT Etos Kreatif Indonesia.</p>
-          </div>
-          <span class="px-2.5 py-1 rounded-md bg-ethos-orangeBg text-ethos-orangeDark text-xs font-bold">Zero Tolerance</span>
+      <section id="tab-kebijakan" class="tab-panel hidden bg-white rounded-md border border-slate-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200">
+          <h1 class="text-lg sm:text-xl font-bold text-ethos-navy">Kebijakan Pengadaan &amp; Anti-Gratifikasi</h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Ketentuan tata kelola pengadaan dan etika kemitraan PT Etos Kreatif Indonesia.</p>
         </div>
 
-        <div class="p-6 space-y-5 text-sm text-slate-700">
-          <!-- 2x2 Compliance Cards Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- 1. Anti-Gratifikasi & Anti-Suap -->
-            <div class="p-4 rounded-xl border border-orange-200 bg-ethos-orangeBg/60 space-y-2">
-              <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-ethos-orange text-white flex items-center justify-center flex-shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
-                  </svg>
-                </div>
-                <h2 class="font-bold text-ethos-navy text-sm">1. Aturan Anti-Gratifikasi &amp; Anti-Suap</h2>
-              </div>
-              <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
-                <li>Vendor <strong>dilarang keras</strong> menawarkan atau memberikan uang, komisi, <em>kickback</em>, hadiah, parsel/bingkisan hari raya, jamuan, maupun fasilitas apa pun kepada karyawan atau panitia pengadaan.</li>
-                <li>Segala bentuk gratifikasi yang terbukti terjadi mengakibatkan <strong>diskualifikasi otomatis</strong> dan pemutusan hubungan kemitraan (<em>blacklist</em>).</li>
+        <div class="divide-y divide-slate-200 text-sm text-slate-700">
+          <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <h2 class="font-bold text-ethos-navy">1. Anti-Gratifikasi dan Anti-Suap</h2>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 list-disc pl-4 leading-relaxed">
+                <li>Calon rekanan dilarang menawarkan atau memberikan uang, komisi, imbalan, hadiah, parsel hari raya, jamuan, maupun fasilitas apa pun kepada karyawan atau panitia pengadaan.</li>
+                <li>Pelanggaran terhadap ketentuan ini mengakibatkan diskualifikasi otomatis serta pencabutan status rekanan.</li>
               </ul>
             </div>
 
-            <!-- 2. 100% Gratis & Anti-Penipuan -->
-            <div class="p-4 rounded-xl border border-sky-200 bg-ethos-sky/60 space-y-2">
-              <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-ethos-blue text-white flex items-center justify-center flex-shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                  </svg>
-                </div>
-                <h2 class="font-bold text-ethos-navy text-sm">2. Bebas Biaya (100% Gratis) &amp; Anti-Penipuan</h2>
-              </div>
-              <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
-                <li>Proses registrasi vendor, verifikasi prakualifikasi, hingga partisipasi tender <strong>tidak dipungut biaya apa pun</strong>.</li>
-                <li>Waspada penipuan berkedok biaya administrasi, jaminan tender pribadi, atau Purchase Order (PO) palsu yang bukan berasal dari kanal resmi <code>@ethos.co.id</code>.</li>
+            <div class="space-y-2">
+              <h2 class="font-bold text-ethos-navy">2. Ketentuan Biaya dan Kanal Resmi</h2>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 list-disc pl-4 leading-relaxed">
+                <li>Seluruh tahapan registrasi vendor, verifikasi prakualifikasi, hingga partisipasi tender tidak dikenakan biaya administrasi dalam bentuk apa pun.</li>
+                <li>Korespondensi resmi hanya dilakukan melalui domain <code>@ethos.co.id</code>. Abaikan permintaan transfer dana atau dokumen mengatasnamakan perusahaan dari pihak tidak resmi.</li>
               </ul>
             </div>
 
-            <!-- 3. Pakta Integritas & Benturan Kepentingan -->
-            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-              <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-ethos-navy text-white flex items-center justify-center flex-shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                </div>
-                <h2 class="font-bold text-ethos-navy text-sm">3. Pakta Integritas &amp; Benturan Kepentingan</h2>
-              </div>
-              <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
-                <li>Seluruh dokumen legalitas wajib <strong>asli, sah, dan akurat</strong>. Pemalsuan dokumen akan diproses sesuai ketentuan hukum yang berlaku.</li>
-                <li>Dilarang melakukan persekongkolan harga (<em>bid rigging</em>) dengan sesama peserta dan wajib mendeklarasikan bila ada hubungan keluarga/afiliasi dengan internal perusahaan.</li>
+            <div class="space-y-2">
+              <h2 class="font-bold text-ethos-navy">3. Pakta Integritas dan Benturan Kepentingan</h2>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 list-disc pl-4 leading-relaxed">
+                <li>Seluruh dokumen legalitas yang disampaikan wajib asli, sah, dan dapat dipertanggungjawabkan secara hukum.</li>
+                <li>Peserta dilarang melakukan persekongkolan penawaran serta wajib menginformasikan apabila terdapat hubungan afiliasi atau keluarga dengan internal perusahaan.</li>
               </ul>
             </div>
 
-            <!-- 4. Kebijakan Seleksi Pemasok -->
-            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-              <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-ethos-navy text-white flex items-center justify-center flex-shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <h2 class="font-bold text-ethos-navy text-sm">4. Kebijakan Seleksi Pemasok</h2>
-              </div>
-              <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
-                <li>Evaluasi dilakukan secara <strong>objektif &amp; profesional</strong> berdasarkan harga kompetitif, kualitas sesuai standar mutu, dan ketepatan pengiriman.</li>
-                <li>Perusahaan <strong>mengutamakan pemasok sumber langsung</strong> (produsen, <em>principal</em>, atau distributor resmi), bukan melalui perantara/calo.</li>
+            <div class="space-y-2">
+              <h2 class="font-bold text-ethos-navy">4. Kebijakan Seleksi Pemasok</h2>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 list-disc pl-4 leading-relaxed">
+                <li>Pemilihan pemasok dilakukan secara objektif berdasarkan harga yang kompetitif, kualitas sesuai standar mutu perusahaan, dan keandalan layanan pengiriman.</li>
+                <li>Perusahaan mengutamakan pemasok yang merupakan sumber langsung (produsen, <em>principal</em>, atau distributor resmi), bukan melalui perantara.</li>
               </ul>
             </div>
           </div>
 
-          <!-- Whistleblowing Bar (Background Putih Bersih) -->
-          <div class="rounded-xl bg-white border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs shadow-xs">
-            <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-lg bg-ethos-orangeBg text-ethos-orangeDark flex items-center justify-center flex-shrink-0 border border-orange-200">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <div class="space-y-0.5">
-                <strong class="text-sm text-ethos-navy block">Kanal Pelaporan Pelanggaran (Whistleblowing System)</strong>
-                <p class="text-slate-600 leading-relaxed">
-                  Jika menemukan permintaan suap, gratifikasi, atau pungutan liar, laporkan segera ke <a href="mailto:corporatesecretary@ethos.co.id" class="font-bold text-ethos-blue hover:underline">corporatesecretary@ethos.co.id</a>. Kerahasiaan identitas pelapor dijamin.
-                </p>
-              </div>
+          <!-- Whistleblowing Section (Putih Bersih) -->
+          <div class="p-6 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <h3 class="text-sm font-bold text-ethos-navy">5. Pelaporan Pelanggaran (Whistleblowing System)</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Apabila menemukan permintaan imbalan, gratifikasi, atau penyimpangan prosedur pengadaan, silakan laporkan ke <a href="mailto:corporatesecretary@ethos.co.id" class="font-semibold text-ethos-blue hover:underline">corporatesecretary@ethos.co.id</a>. Kerahasiaan pelapor dijamin.
+              </p>
             </div>
-            <button type="button" data-tab="registrasi" class="nav-tab-trigger px-4 py-2.5 rounded-lg bg-ethos-blue hover:bg-ethos-blueDark text-white font-bold flex-shrink-0 transition">
-              Setuju &amp; Lanjut Daftar &rarr;
+            <button type="button" data-tab="registrasi" class="nav-tab-trigger px-4 py-2 rounded-md bg-ethos-blue hover:bg-ethos-blueDark text-white text-xs sm:text-sm font-semibold flex-shrink-0 transition">
+              Kembali ke Registrasi
             </button>
           </div>
         </div>
       </section>
 
       <!-- ===================================================================== -->
-      <!-- TAB 4: KONTAK & PENGADUAN                                             -->
+      <!-- TAB 5: KONTAK & PENGADUAN                                             -->
       <!-- ===================================================================== -->
-      <section id="tab-kontak" class="tab-panel hidden bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="border-t-4 border-t-ethos-blue px-6 pt-5 pb-4 border-b border-slate-100">
-          <h1 class="text-xl font-bold text-ethos-navy">Kontak &amp; Layanan Pengaduan</h1>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Informasi resmi tim pengadaan dan kanal pelaporan anti-penipuan.</p>
+      <section id="tab-kontak" class="tab-panel hidden bg-white rounded-md border border-slate-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200">
+          <h1 class="text-lg sm:text-xl font-bold text-ethos-navy">Kontak &amp; Layanan Pengaduan</h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Informasi resmi tim pengadaan dan kanal pelaporan pelanggaran.</p>
         </div>
         <div class="p-6 space-y-5 text-sm text-slate-700">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-1.5">
+            <div class="p-4 rounded-md border border-slate-200 bg-white space-y-1.5">
               <h2 class="font-bold text-ethos-navy">Kantor Pusat (Head Office)</h2>
               <p class="text-xs text-slate-600 leading-relaxed">
                 <strong>PT Etos Kreatif Indonesia</strong><br />
@@ -630,12 +550,12 @@
               </p>
             </div>
 
-            <div class="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-1.5">
+            <div class="p-4 rounded-md border border-slate-200 bg-white space-y-1.5">
               <h2 class="font-bold text-ethos-navy">Layanan Pengadaan &amp; Korporat</h2>
               <p class="text-xs text-slate-600 leading-relaxed">
-                Pertanyaan seputar status prakualifikasi atau informasi resmi perusahaan dapat disampaikan melalui kanal resmi:
+                Pertanyaan seputar status prakualifikasi atau informasi resmi perusahaan dapat disampaikan melalui:
               </p>
-              <p class="text-xs text-ethos-blueDark font-bold pt-1">
+              <p class="text-xs text-ethos-blueDark font-semibold pt-1">
                 corporatesecretary@ethos.co.id
               </p>
               <p class="text-xs text-slate-500">
@@ -645,15 +565,15 @@
             </div>
           </div>
 
-          <div class="p-4 rounded-lg bg-ethos-orangeBg border border-orange-200 text-xs sm:text-sm text-slate-700 space-y-1">
-            <h2 class="font-bold text-ethos-orangeDark">Whistleblowing / Pelaporan Anti-Penipuan</h2>
+          <div class="p-4 rounded-md bg-white border border-slate-200 text-xs sm:text-sm text-slate-600 space-y-1">
+            <h2 class="font-bold text-ethos-navy">Whistleblowing / Layanan Pengaduan</h2>
             <p>
-              Kami tidak pernah memungut biaya apa pun untuk pendaftaran vendor maupun proses pengadaan. Apabila ada pihak yang mengatasnamakan panitia pengadaan dan meminta imbalan atau transfer dana, segera laporkan ke kanal resmi perusahaan.
+              Seluruh proses pendaftaran vendor maupun pengadaan tidak dikenakan biaya apa pun. Apabila menemukan pihak yang mengatasnamakan panitia pengadaan dan meminta imbalan atau transfer dana, segera laporkan ke <a href="mailto:corporatesecretary@ethos.co.id" class="font-semibold text-ethos-blue hover:underline">corporatesecretary@ethos.co.id</a>.
             </p>
           </div>
 
           <div>
-            <button type="button" data-tab="registrasi" class="nav-tab-trigger px-5 py-2.5 rounded-lg bg-ethos-blue hover:bg-ethos-blueDark text-white font-bold text-sm transition">
+            <button type="button" data-tab="registrasi" class="nav-tab-trigger px-4 py-2 rounded-md bg-ethos-blue hover:bg-ethos-blueDark text-white font-semibold text-sm transition">
               Kembali ke Registrasi Vendor
             </button>
           </div>
@@ -684,12 +604,9 @@
               href="https://share.google/G596e6pVl78qStXHm"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ethos-sky text-ethos-blueDark hover:bg-sky-100 font-bold transition"
+              class="inline-flex items-center gap-1.5 text-ethos-blue hover:underline font-semibold"
             >
-              <svg class="w-3.5 h-3.5 text-ethos-orange" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
-              </svg>
-              Buka Lokasi di Google Maps
+              Buka Lokasi di Google Maps &rarr;
             </a>
             <span class="text-slate-400">&copy; <span id="currentYear"></span> PT Etos Kreatif Indonesia</span>
           </div>
@@ -697,7 +614,7 @@
 
         <!-- Peta Lokasi di Footer -->
         <div class="md:col-span-6">
-          <div class="rounded-xl overflow-hidden border border-slate-200 shadow-xs bg-slate-100 h-36 sm:h-40">
+          <div class="rounded-md overflow-hidden border border-slate-200 bg-slate-100 h-36 sm:h-40">
             <iframe
               title="Lokasi PT Etos Kreatif Indonesia"
               src="https://maps.google.com/maps?q=Ethos+Work+Space,+Jl.+Kinibalu,+Sidanegara,+Cilacap+Tengah,+Cilacap&t=&z=16&ie=UTF8&iwloc=&output=embed"
@@ -741,10 +658,18 @@
 
       navTabBtns.forEach((btn) => {
         const isActive = btn.dataset.tab === tabName;
-        btn.classList.toggle('text-ethos-blue', isActive);
-        btn.classList.toggle('bg-ethos-sky', isActive);
-        btn.classList.toggle('font-bold', isActive);
-        btn.classList.toggle('text-slate-600', !isActive);
+        if (btn.closest('#mobileMenu')) {
+          btn.classList.toggle('text-ethos-navy', isActive);
+          btn.classList.toggle('bg-slate-100', isActive);
+          btn.classList.toggle('font-semibold', isActive);
+          btn.classList.toggle('text-slate-600', !isActive);
+        } else {
+          btn.classList.toggle('border-ethos-blue', isActive);
+          btn.classList.toggle('text-ethos-navy', isActive);
+          btn.classList.toggle('font-semibold', isActive);
+          btn.classList.toggle('border-transparent', !isActive);
+          btn.classList.toggle('text-slate-600', !isActive);
+        }
       });
 
       mobileMenu.classList.add('hidden');
@@ -878,17 +803,13 @@
       const jenis = getSelectedVendorType();
       if (jenis === 'Vendor Individu') {
         syaratRingkasBadanUsaha.classList.add('hidden');
-        syaratRingkasBadanUsaha.classList.remove('flex');
         syaratRingkasIndividu.classList.remove('hidden');
-        syaratRingkasIndividu.classList.add('flex');
-        labelNamaPerusahaan.innerHTML = 'Nama Lengkap / Usaha Perorangan <span class="text-red-500">*</span>';
+        labelNamaPerusahaan.innerHTML = 'Nama Lengkap / Usaha Perorangan <span class="text-red-600">*</span>';
         inputNamaPerusahaan.placeholder = 'Contoh: Budi Santoso / Toko Maju';
       } else {
         syaratRingkasIndividu.classList.add('hidden');
-        syaratRingkasIndividu.classList.remove('flex');
         syaratRingkasBadanUsaha.classList.remove('hidden');
-        syaratRingkasBadanUsaha.classList.add('flex');
-        labelNamaPerusahaan.innerHTML = 'Nama Perusahaan <span class="text-red-500">*</span>';
+        labelNamaPerusahaan.innerHTML = 'Nama Perusahaan <span class="text-red-600">*</span>';
         inputNamaPerusahaan.placeholder = 'PT Contoh Sejahtera';
       }
     }

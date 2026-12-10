@@ -296,7 +296,7 @@ function sendConfirmationEmail_(info) {
     '    </table>',
     '    <p>Tim Procurement kami akan melakukan verifikasi kelengkapan dan keabsahan dokumen prakualifikasi Anda. Hasil verifikasi akan diinformasikan melalui email atau nomor WhatsApp resmi yang telah didaftarkan.</p>',
     '    <div style="background-color: #fff7ed; border-left: 4px solid #f19015; padding: 12px 16px; margin-top: 20px; font-size: 13px; color: #7c2d12;">',
-    '      <strong>Peringatan Anti-Penipuan:</strong> Seluruh proses registrasi dan prakualifikasi vendor adalah <strong>100% GRATIS (tanpa biaya apa pun)</strong>. Hati-hati terhadap pihak yang mengatasnamakan panitia pengadaan dan meminta imbalan atau transfer dana.',
+    '      <strong>Catatan Kepatuhan:</strong> Seluruh proses registrasi dan prakualifikasi vendor tidak dikenakan biaya administrasi dalam bentuk apa pun. Harap abaikan permintaan transfer dana yang mengatasnamakan panitia pengadaan di luar kanal resmi perusahaan.',
     '    </div>',
     '    <p style="margin-top: 24px; font-size: 13px; color: #64748b;">Hormat kami,<br><strong>' + escapeHtml_(CONFIG.COMPANY_NAME) + '</strong></p>',
     '  </div>',
@@ -316,7 +316,7 @@ function sendConfirmationEmail_(info) {
     'Waktu Daftar: ' + info.timestamp + '\n' +
     'Arsip Dokumen: ' + info.fileName + ' (' + info.fileSizeMB + ' MB)\n' +
     'Status: ' + info.status + '\n\n' +
-    'PERINGATAN ANTI-PENIPUAN: Proses registrasi vendor 100% GRATIS tanpa biaya apa pun.\n\n' +
+    'Catatan Kepatuhan: Proses registrasi vendor tidak dikenakan biaya administrasi dalam bentuk apa pun.\n\n' +
     'Hormat kami,\n' + CONFIG.COMPANY_NAME;
 
   MailApp.sendEmail({
