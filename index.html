@@ -14,13 +14,13 @@
         extend: {
           colors: {
             corp: {
-              dark: '#053829',
-              primary: '#064e3b',
-              medium: '#0f6b4f',
-              light: '#ecfdf5',
+              dark: '#0f172a',
+              primary: '#244c3c',
+              medium: '#356652',
+              light: '#f1f5f3',
               gold: '#c89d28',
-              goldLight: '#fef8e7',
-              goldDark: '#9e7814'
+              goldLight: '#fffbeb',
+              goldDark: '#9a7415'
             }
           },
           fontFamily: {
@@ -39,13 +39,13 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
     .gold-gradient {
-      background: linear-gradient(135deg, #d4af37 0%, #b88917 100%);
+      background: linear-gradient(135deg, #c89d28 0%, #a98018 100%);
     }
     .hero-pattern {
-      background-color: #053829;
+      background-color: #ffffff;
       background-image:
-        radial-gradient(at 85% 20%, rgba(200, 157, 40, 0.16) 0px, transparent 50%),
-        radial-gradient(at 15% 80%, rgba(15, 107, 79, 0.45) 0px, transparent 55%);
+        radial-gradient(at 88% 12%, rgba(200, 157, 40, 0.08) 0px, transparent 48%),
+        radial-gradient(at 10% 85%, rgba(36, 76, 60, 0.06) 0px, transparent 52%);
     }
     @keyframes spinSlow {
       to { transform: rotate(360deg); }
@@ -58,13 +58,13 @@
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-corp-primary selection:text-white">
 
   <!-- TOP UTILITY BAR -->
-  <div class="bg-corp-dark text-emerald-100 text-xs py-2 border-b border-emerald-900">
+  <div class="bg-slate-900 text-slate-300 text-xs py-2 border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-1">
       <div class="flex items-center gap-2">
-        <span class="inline-block w-2 h-2 rounded-full bg-corp-gold animate-pulse"></span>
+        <span class="inline-block w-2 h-2 rounded-full bg-corp-gold"></span>
         <span>Sistem e-Procurement Terpadu &mdash; Tahap Prakualifikasi Rekanan</span>
       </div>
-      <div class="text-emerald-200/90 font-medium">
+      <div class="text-slate-400 font-medium">
         Pendaftaran Resmi 100% Gratis &bull; Tanpa Perantara
       </div>
     </div>
@@ -76,14 +76,14 @@
       <div class="flex justify-between items-center h-16 md:h-20">
         <!-- Brand -->
         <a href="#beranda" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 md:w-11 md:h-11 rounded-lg bg-corp-primary flex items-center justify-center shadow-sm border-b-2 border-corp-gold group-hover:bg-corp-dark transition">
-            <svg class="w-6 h-6 text-corp-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <div class="w-10 h-10 md:w-11 md:h-11 rounded-lg bg-corp-primary flex items-center justify-center shadow-sm border-b-2 border-corp-gold group-hover:bg-[#1b3a2d] transition">
+            <svg class="w-6 h-6 text-amber-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
           </div>
           <div>
-            <span class="block text-base md:text-lg font-extrabold tracking-tight text-corp-dark leading-tight">
-              e-Procurement <span class="text-corp-goldDark">Portal</span>
+            <span class="block text-base md:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">
+              e-Procurement <span class="text-corp-primary">Portal</span>
             </span>
             <span class="block text-[11px] md:text-xs font-medium text-slate-500">
               Registrasi Vendor Mandiri
@@ -96,9 +96,9 @@
           <a href="#beranda" class="hover:text-corp-primary transition">Beranda</a>
           <a href="#syarat-dokumen" class="hover:text-corp-primary transition">Syarat Dokumen</a>
           <a href="#anti-penipuan" class="hover:text-corp-primary transition">Anti-Penipuan</a>
-          <a href="#formulir" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-corp-primary text-white hover:bg-corp-dark transition shadow-sm border-b-2 border-corp-gold">
+          <a href="#formulir" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-corp-primary text-white hover:bg-[#1b3a2d] transition shadow-sm">
             <span>Daftar Rekanan</span>
-            <svg class="w-4 h-4 text-corp-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-amber-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
           </a>
@@ -123,33 +123,33 @@
   </header>
 
   <!-- HERO BANNER -->
-  <section id="beranda" class="hero-pattern text-white relative overflow-hidden">
+  <section id="beranda" class="hero-pattern text-slate-900 relative overflow-hidden border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-corp-gold/40 text-xs font-semibold text-amber-200 backdrop-blur-sm">
-            <svg class="w-4 h-4 text-corp-gold" fill="currentColor" viewBox="0 0 20 20">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-corp-light border border-slate-200 text-xs font-semibold text-corp-primary">
+            <svg class="w-4 h-4 text-corp-goldDark" fill="currentColor" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
             </svg>
             <span>TAHAP PRAKUALIFIKASI REKANAN RESMI</span>
           </div>
 
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-            Portal Registrasi <span class="text-corp-gold">Vendor Mandiri</span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-slate-900">
+            Portal Registrasi <span class="text-corp-primary">Vendor Mandiri</span>
           </h1>
 
-          <p class="text-emerald-100/90 text-base sm:text-lg leading-relaxed max-w-2xl">
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
             Wujudkan kemitraan bisnis yang transparan, akuntabel, dan profesional. Daftarkan perusahaan Anda sebagai calon rekanan terseleksi melalui sistem prakualifikasi online terintegrasi.
           </p>
 
           <div class="flex flex-col sm:flex-row gap-3 pt-2">
-            <a href="#formulir" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg gold-gradient text-corp-dark font-bold text-sm sm:text-base shadow-lg hover:brightness-105 transition">
+            <a href="#formulir" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-corp-primary hover:bg-[#1b3a2d] text-white font-bold text-sm sm:text-base shadow-md transition border-b-2 border-corp-gold">
               <span>Ajukan Pendaftaran Sekarang</span>
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 text-amber-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </a>
-            <a href="#syarat-dokumen" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white/10 border border-white/25 text-white font-semibold text-sm sm:text-base hover:bg-white/20 transition">
+            <a href="#syarat-dokumen" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white border border-slate-300 text-slate-700 font-semibold text-sm sm:text-base hover:bg-slate-50 transition">
               <span>Lihat Syarat Dokumen</span>
             </a>
           </div>
@@ -157,32 +157,32 @@
 
         <!-- Info Highlights Card -->
         <div class="lg:col-span-5">
-          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-7 shadow-2xl space-y-5">
-            <div class="flex items-center justify-between border-b border-white/15 pb-4">
-              <h2 class="font-bold text-lg text-white">Alur Prakualifikasi</h2>
-              <span class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider bg-corp-gold/20 text-amber-200 rounded-md border border-corp-gold/40">Online 24/7</span>
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-lg space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+              <h2 class="font-bold text-lg text-slate-900">Alur Prakualifikasi</h2>
+              <span class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 rounded-md border border-amber-200">Online 24/7</span>
             </div>
 
             <ol class="space-y-4 text-sm">
               <li class="flex items-start gap-3">
-                <span class="flex-shrink-0 w-7 h-7 rounded-full bg-corp-gold text-corp-dark font-bold flex items-center justify-center text-xs">1</span>
+                <span class="flex-shrink-0 w-7 h-7 rounded-full bg-corp-primary text-white font-bold flex items-center justify-center text-xs">1</span>
                 <div>
-                  <p class="font-semibold text-white">Siapkan 1 File PDF Gabungan</p>
-                  <p class="text-emerald-100/80 text-xs mt-0.5">Gabungkan NIB, NPWP, Akta, &amp; Company Profile (maks. 25 MB).</p>
+                  <p class="font-semibold text-slate-800">Siapkan 1 File PDF Gabungan</p>
+                  <p class="text-slate-500 text-xs mt-0.5">Gabungkan NIB, NPWP, Akta, &amp; Company Profile (maks. 25 MB).</p>
                 </div>
               </li>
               <li class="flex items-start gap-3">
-                <span class="flex-shrink-0 w-7 h-7 rounded-full bg-corp-gold text-corp-dark font-bold flex items-center justify-center text-xs">2</span>
+                <span class="flex-shrink-0 w-7 h-7 rounded-full bg-corp-primary text-white font-bold flex items-center justify-center text-xs">2</span>
                 <div>
-                  <p class="font-semibold text-white">Isi Formulir &amp; Unggah Dokumen</p>
-                  <p class="text-emerald-100/80 text-xs mt-0.5">Lengkapi profil perusahaan dan kontak PIC aktif pada formulir di bawah.</p>
+                  <p class="font-semibold text-slate-800">Isi Formulir &amp; Unggah Dokumen</p>
+                  <p class="text-slate-500 text-xs mt-0.5">Lengkapi profil perusahaan dan kontak PIC aktif pada formulir di bawah.</p>
                 </div>
               </li>
               <li class="flex items-start gap-3">
-                <span class="flex-shrink-0 w-7 h-7 rounded-full bg-corp-gold text-corp-dark font-bold flex items-center justify-center text-xs">3</span>
+                <span class="flex-shrink-0 w-7 h-7 rounded-full bg-corp-primary text-white font-bold flex items-center justify-center text-xs">3</span>
                 <div>
-                  <p class="font-semibold text-white">Konfirmasi &amp; Verifikasi Tim Procurement</p>
-                  <p class="text-emerald-100/80 text-xs mt-0.5">Notifikasi pendaftaran terkirim otomatis ke email Anda dengan status <em>Menunggu Verifikasi</em>.</p>
+                  <p class="font-semibold text-slate-800">Konfirmasi &amp; Verifikasi Tim Procurement</p>
+                  <p class="text-slate-500 text-xs mt-0.5">Notifikasi pendaftaran terkirim otomatis ke email Anda dengan status <em>Menunggu Verifikasi</em>.</p>
                 </div>
               </li>
             </ol>
@@ -190,29 +190,28 @@
         </div>
       </div>
     </div>
-    <div class="h-1.5 w-full gold-gradient"></div>
   </section>
 
   <!-- PERINGATAN ANTI-PENIPUAN -->
   <section id="anti-penipuan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
-    <div class="bg-corp-goldLight border-2 border-corp-gold rounded-2xl p-5 sm:p-7 shadow-sm">
+    <div class="bg-amber-50/70 border border-amber-200 border-l-4 border-l-corp-gold rounded-2xl p-5 sm:p-7 shadow-sm">
       <div class="flex flex-col md:flex-row items-start gap-4 sm:gap-5">
-        <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-corp-gold text-white flex items-center justify-center shadow-sm">
+        <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
           <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
         </div>
         <div class="space-y-2 flex-1">
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-lg sm:text-xl font-extrabold text-amber-950">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
               Peringatan Keras Anti-Penipuan &amp; Pakta Integritas
             </h2>
-            <span class="px-2.5 py-0.5 rounded-full bg-corp-primary text-white text-xs font-bold">100% GRATIS</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-xs font-bold">100% GRATIS</span>
           </div>
-          <p class="text-sm sm:text-[15px] text-amber-900 leading-relaxed">
+          <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
             Seluruh proses registrasi vendor mandiri, evaluasi prakualifikasi, hingga pengadaan barang/jasa adalah <strong>100% GRATIS dan TIDAK DIPUNGUT BIAYA APA PUN</strong>. Kami tidak pernah bekerja sama dengan calo/perantara serta melarang keras segala bentuk gratifikasi, suap, atau permintaan transfer dana yang mengatasnamakan Manajemen maupun Panitia Pengadaan.
           </p>
-          <p class="text-xs font-semibold text-amber-800 pt-1">
+          <p class="text-xs font-semibold text-amber-900 pt-1">
             Apabila menemukan indikasi penipuan atau pungutan liar, segera abaikan dan laporkan melalui kanal komunikasi resmi perusahaan.
           </p>
         </div>
@@ -290,9 +289,9 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
         <!-- Form Header -->
-        <div class="bg-corp-primary px-6 py-6 sm:px-8 sm:py-7 text-white border-b-4 border-corp-gold">
+        <div class="bg-slate-900 px-6 py-6 sm:px-8 sm:py-7 text-white border-b-4 border-corp-gold">
           <h2 class="text-xl sm:text-2xl font-extrabold">Formulir Pendaftaran Vendor Mandiri</h2>
-          <p class="text-emerald-100 text-sm mt-1">
+          <p class="text-slate-300 text-sm mt-1">
             Lengkapi data perusahaan dengan benar. Bidang bertanda (<span class="text-corp-gold font-bold">*</span>) wajib diisi.
           </p>
         </div>
@@ -520,7 +519,7 @@
             <button
               type="submit"
               id="submitBtn"
-              class="w-full py-3.5 px-6 rounded-xl bg-corp-primary hover:bg-corp-dark text-white font-bold text-base shadow-lg border-b-4 border-corp-gold transition flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
+              class="w-full py-3.5 px-6 rounded-xl bg-corp-primary hover:bg-[#1b3a2d] text-white font-bold text-base shadow-lg border-b-4 border-corp-gold transition flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               <svg id="submitSpinner" class="hidden w-5 h-5 text-corp-gold spinner" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -538,30 +537,30 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-corp-dark text-emerald-100 border-t-4 border-corp-gold">
+  <footer class="bg-slate-900 text-slate-300 border-t-4 border-corp-gold">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
         <div>
           <h3 class="font-bold text-white text-base mb-2">Portal e-Procurement</h3>
-          <p class="text-emerald-200/80 text-xs leading-relaxed">
+          <p class="text-slate-400 text-xs leading-relaxed">
             Sistem Registrasi Vendor Mandiri tahap prakualifikasi untuk menjamin transparansi, efisiensi, dan integritas dalam proses pengadaan.
           </p>
         </div>
         <div>
           <h3 class="font-bold text-white text-base mb-2">Jam Operasional Verifikasi</h3>
-          <p class="text-emerald-200/80 text-xs leading-relaxed">
+          <p class="text-slate-400 text-xs leading-relaxed">
             Senin &ndash; Jumat: 08.00 &ndash; 17.00 WIB<br />
             Pengiriman formulir online tersedia 24 jam setiap hari.
           </p>
         </div>
         <div>
           <h3 class="font-bold text-white text-base mb-2">Komitmen Anti-Fraud</h3>
-          <p class="text-emerald-200/80 text-xs leading-relaxed">
+          <p class="text-slate-400 text-xs leading-relaxed">
             Registrasi rekanan 100% gratis. Hindari oknum yang menjanjikan kelulusan prakualifikasi dengan imbalan finansial.
           </p>
         </div>
       </div>
-      <div class="border-t border-emerald-900 mt-8 pt-6 text-center text-xs text-emerald-300/70">
+      <div class="border-t border-slate-800 mt-8 pt-6 text-center text-xs text-slate-400">
         &copy; <span id="currentYear"></span> Portal Registrasi Vendor Mandiri &bull; e-Procurement System. All rights reserved.
       </div>
     </div>
