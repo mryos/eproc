@@ -1,8 +1,9 @@
 /**
  * ============================================================================
  * BACKEND API: PORTAL REGISTRASI VENDOR MANDIRI (E-PROCUREMENT PRAKUALIFIKASI)
+ * Entitas    : PT Etos Kreatif Indonesia
  * Platform   : Google Apps Script (Web App)
- * Integrasi  : Google Drive + Google Sheets + MailApp
+ * Integrasi  : Google Drive (.ZIP) + Google Sheets + MailApp
  * ============================================================================
  */
 
@@ -17,14 +18,13 @@ const CONFIG = {
 
   // Ganti dengan ID Google Spreadsheet (opsional jika script terikat / container-bound)
   // Jika script dibuat via Extensions > Apps Script di dalam Google Sheets, biarkan kosong ''
-  // Jika standalone script, isi dengan Spreadsheet ID dari URL Sheets
   SPREADSHEET_ID: '',
 
   // Nama tab/sheet pada Google Sheets
   SHEET_NAME: 'Vendors',
 
   // Nama instansi/perusahaan untuk email konfirmasi
-  COMPANY_NAME: 'Tim Pengadaan (e-Procurement)',
+  COMPANY_NAME: 'Tim Pengadaan PT Etos Kreatif Indonesia',
 
   // Zona waktu untuk penamaan folder dan timestamp
   TIMEZONE: 'Asia/Jakarta',
@@ -36,13 +36,14 @@ const CONFIG = {
 const SHEET_HEADERS = [
   'ID Registrasi',
   'Tanggal Daftar',
-  'Nama Perusahaan',
+  'Jenis Vendor',
+  'Nama Perusahaan / Vendor',
   'Kategori Bidang Usaha',
   'Nama PIC',
   'Email Aktif',
   'Nomor WhatsApp',
   'Alamat Lengkap',
-  'Nama File PDF',
+  'Nama File ZIP',
   'Ukuran File (MB)',
   'Link Folder Google Drive',
   'Status'
@@ -54,7 +55,7 @@ const SHEET_HEADERS = [
 function doGet() {
   return createJsonResponse({
     status: 'success',
-    message: 'e-Procurement Vendor Registration API is active.'
+    message: 'PT Etos Kreatif Indonesia e-Procurement Vendor Registration API is active.'
   });
 }
 
@@ -92,14 +93,15 @@ function doPost(e) {
 
     // 2. Validasi kelengkapan field wajib
     const requiredFields = [
-      { key: 'namaPerusahaan', label: 'Nama Perusahaan' },
+      { key: 'jenisVendor', label: 'Jenis Vendor' },
+      { key: 'namaPerusahaan', label: 'Nama Perusahaan / Vendor' },
       { key: 'kategoriUsaha', label: 'Kategori Bidang Usaha' },
       { key: 'namaPic', label: 'Nama PIC' },
       { key: 'email', label: 'Email Aktif' },
       { key: 'whatsapp', label: 'Nomor WhatsApp' },
       { key: 'alamat', label: 'Alamat Lengkap' },
-      { key: 'fileName', label: 'Nama File PDF' },
-      { key: 'fileData', label: 'File Dokumen PDF' }
+      { key: 'fileName', label: 'Nama File ZIP' },
+      { key: 'fileData', label: 'File Dokumen ZIP' }
     ];
 
     for (let i = 0; i < requiredFields.length; i++) {
@@ -112,6 +114,7 @@ function doPost(e) {
       }
     }
 
+    const jenisVendor = sanitizeText_(payload.jenisVendor);
     const namaPerusahaan = sanitizeText_(payload.namaPerusahaan);
     const kategoriUsaha = sanitizeText_(payload.kategoriUsaha);
     const namaPic = sanitizeText_(payload.namaPic);
@@ -128,15 +131,15 @@ function doPost(e) {
       });
     }
 
-    // Validasi ekstensi file PDF
-    if (!originalFileName.toLowerCase().endsWith('.pdf')) {
+    // Validasi ekstensi file ZIP
+    if (!originalFileName.toLowerCase().endsWith('.zip')) {
       return createJsonResponse({
         status: 'error',
-        message: 'Format file tidak didukung. Wajib mengunggah file .pdf'
+        message: 'Format file tidak didukung. Wajib mengunggah arsip berformat .zip'
       });
     }
 
-    // 3. Decode Base64 PDF dan validasi ukuran & header PDF
+    // 3. Decode Base64 ZIP dan validasi ukuran & signature ZIP ("PK")
     const base64Clean = String(payload.fileData).replace(/^data:[^;]+;base64,/, '');
     const fileBytes = Utilities.base64Decode(base64Clean);
 
@@ -147,11 +150,10 @@ function doPost(e) {
       });
     }
 
-    // Verifikasi magic bytes "%PDF-" (hex: 25 50 44 46 2D)
-    if (!isValidPdfSignature_(fileBytes)) {
+    if (!isValidZipSignature_(fileBytes)) {
       return createJsonResponse({
         status: 'error',
-        message: 'File yang diunggah bukan dokumen PDF yang valid.'
+        message: 'File yang diunggah bukan arsip .ZIP yang valid.'
       });
     }
 
@@ -167,9 +169,10 @@ function doPost(e) {
     const folderName = datePrefix + ' - ' + namaPerusahaan;
     const vendorFolder = parentFolder.createFolder(folderName);
 
-    // 5. Simpan file PDF ke dalam folder baru tersebut
-    const pdfBlob = Utilities.newBlob(fileBytes, 'application/pdf', originalFileName);
-    const savedFile = vendorFolder.createFile(pdfBlob);
+    // 5. Simpan file ZIP ke dalam folder baru tersebut
+    // Google Drive mendukung preview isi file .zip secara langsung tanpa perlu ekstrak manual
+    const zipBlob = Utilities.newBlob(fileBytes, 'application/zip', originalFileName);
+    const savedFile = vendorFolder.createFile(zipBlob);
     const folderUrl = vendorFolder.getUrl();
 
     // 6. Catat data ke Google Sheets tab "Vendors"
@@ -179,11 +182,12 @@ function doPost(e) {
     const rowData = [
       regId,
       timestampWib,
+      preventFormulaInjection_(jenisVendor),
       preventFormulaInjection_(namaPerusahaan),
       preventFormulaInjection_(kategoriUsaha),
       preventFormulaInjection_(namaPic),
       preventFormulaInjection_(email),
-      "'" + whatsapp, // Prefix apostrof agar angka 0 / +62 tidak berubah format
+      "'" + whatsapp,
       preventFormulaInjection_(alamat),
       originalFileName,
       fileSizeMB,
@@ -200,6 +204,7 @@ function doPost(e) {
         to: email,
         regId: regId,
         timestamp: timestampWib,
+        jenisVendor: jenisVendor,
         namaPerusahaan: namaPerusahaan,
         kategoriUsaha: kategoriUsaha,
         namaPic: namaPic,
@@ -214,10 +219,11 @@ function doPost(e) {
 
     return createJsonResponse({
       status: 'success',
-      message: 'Pendaftaran vendor berhasil dikirim dan dokumen telah tersimpan.',
+      message: 'Pendaftaran vendor berhasil dikirim dan dokumen ZIP telah tersimpan di Google Drive.',
       data: {
         regId: regId,
         timestamp: timestampWib,
+        jenisVendor: jenisVendor,
         namaPerusahaan: namaPerusahaan,
         folderName: folderName,
         folderUrl: folderUrl,
@@ -252,12 +258,11 @@ function getOrCreateVendorsSheet_() {
     sheet = ss.insertSheet(CONFIG.SHEET_NAME);
   }
 
-  // Jika baris pertama masih kosong, buat header otomatis
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(SHEET_HEADERS);
     const headerRange = sheet.getRange(1, 1, 1, SHEET_HEADERS.length);
     headerRange.setFontWeight('bold');
-    headerRange.setBackground('#064e3b');
+    headerRange.setBackground('#0f2940');
     headerRange.setFontColor('#ffffff');
     sheet.setFrozenRows(1);
   }
@@ -269,27 +274,28 @@ function getOrCreateVendorsSheet_() {
  * Mengirim email konfirmasi otomatis ke vendor.
  */
 function sendConfirmationEmail_(info) {
-  const subject = '[e-Procurement] Konfirmasi Pendaftaran Vendor - ' + info.regId + ' (' + info.namaPerusahaan + ')';
+  const subject = '[e-Procurement PT Etos Kreatif Indonesia] Konfirmasi Pendaftaran Vendor - ' + info.regId;
 
   const htmlBody = [
     '<div style="font-family: Arial, Helvetica, sans-serif; max-width: 640px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">',
-    '  <div style="background-color: #064e3b; padding: 24px; color: #ffffff; border-bottom: 4px solid #d4af37;">',
+    '  <div style="background-color: #0f2940; padding: 24px; color: #ffffff; border-bottom: 4px solid #359ed9;">',
     '    <h2 style="margin: 0; font-size: 20px;">Portal Registrasi Vendor Mandiri</h2>',
-    '    <p style="margin: 6px 0 0; font-size: 13px; color: #d1fae5;">Tahap Prakualifikasi e-Procurement</p>',
+    '    <p style="margin: 6px 0 0; font-size: 13px; color: #bae6fd;">PT Etos Kreatif Indonesia &mdash; Tahap Prakualifikasi</p>',
     '  </div>',
     '  <div style="padding: 24px; color: #1e293b; line-height: 1.6;">',
     '    <p>Yth. Bapak/Ibu <strong>' + escapeHtml_(info.namaPic) + '</strong>,</p>',
-    '    <p>Terima kasih telah melakukan registrasi vendor secara mandiri. Pendaftaran dan dokumen legalitas perusahaan Anda telah kami terima dengan rincian sebagai berikut:</p>',
+    '    <p>Terima kasih telah melakukan registrasi vendor secara mandiri. Pendaftaran dan arsip dokumen legalitas (.ZIP) Anda telah kami terima dengan rincian sebagai berikut:</p>',
     '    <table style="width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px;">',
     '      <tr><td style="padding: 8px; border-bottom: 1px solid #e2e8f0; color: #64748b; width: 40%;">ID Registrasi</td><td style="padding: 8px; border-bottom: 1px solid #e2e8f0;"><strong>' + escapeHtml_(info.regId) + '</strong></td></tr>',
-    '      <tr><td style="padding: 8px; border-bottom: 1px solid #e2e8f0; color: #64748b;">Nama Perusahaan</td><td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">' + escapeHtml_(info.namaPerusahaan) + '</td></tr>',
+    '      <tr><td style="padding: 8px; border-bottom: 1px solid #e2e8f0; color: #64748b;">Jenis Vendor</td><td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">' + escapeHtml_(info.jenisVendor) + '</td></tr>',
+    '      <tr><td style="padding: 8px; border-bottom: 1px solid #e2e8f0; color: #64748b;">Nama Perusahaan / Vendor</td><td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">' + escapeHtml_(info.namaPerusahaan) + '</td></tr>',
     '      <tr><td style="padding: 8px; border-bottom: 1px solid #e2e8f0; color: #64748b;">Kategori Usaha</td><td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">' + escapeHtml_(info.kategoriUsaha) + '</td></tr>',
     '      <tr><td style="padding: 8px; border-bottom: 1px solid #e2e8f0; color: #64748b;">Waktu Pendaftaran</td><td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">' + escapeHtml_(info.timestamp) + '</td></tr>',
-    '      <tr><td style="padding: 8px; border-bottom: 1px solid #e2e8f0; color: #64748b;">Dokumen Terlampir</td><td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">' + escapeHtml_(info.fileName) + ' (' + escapeHtml_(info.fileSizeMB) + ' MB)</td></tr>',
-    '      <tr><td style="padding: 8px; border-bottom: 1px solid #e2e8f0; color: #64748b;">Status Saat Ini</td><td style="padding: 8px; border-bottom: 1px solid #e2e8f0;"><span style="background-color: #fef3c7; color: #92400e; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">' + escapeHtml_(info.status) + '</span></td></tr>',
+    '      <tr><td style="padding: 8px; border-bottom: 1px solid #e2e8f0; color: #64748b;">Arsip Dokumen (.ZIP)</td><td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">' + escapeHtml_(info.fileName) + ' (' + escapeHtml_(info.fileSizeMB) + ' MB)</td></tr>',
+    '      <tr><td style="padding: 8px; border-bottom: 1px solid #e2e8f0; color: #64748b;">Status Saat Ini</td><td style="padding: 8px; border-bottom: 1px solid #e2e8f0;"><span style="background-color: #fff7ed; color: #c97207; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">' + escapeHtml_(info.status) + '</span></td></tr>',
     '    </table>',
     '    <p>Tim Procurement kami akan melakukan verifikasi kelengkapan dan keabsahan dokumen prakualifikasi Anda. Hasil verifikasi akan diinformasikan melalui email atau nomor WhatsApp resmi yang telah didaftarkan.</p>',
-    '    <div style="background-color: #fffbeb; border-left: 4px solid #d4af37; padding: 12px 16px; margin-top: 20px; font-size: 13px; color: #78350f;">',
+    '    <div style="background-color: #fff7ed; border-left: 4px solid #f19015; padding: 12px 16px; margin-top: 20px; font-size: 13px; color: #7c2d12;">',
     '      <strong>Peringatan Anti-Penipuan:</strong> Seluruh proses registrasi dan prakualifikasi vendor adalah <strong>100% GRATIS (tanpa biaya apa pun)</strong>. Hati-hati terhadap pihak yang mengatasnamakan panitia pengadaan dan meminta imbalan atau transfer dana.',
     '    </div>',
     '    <p style="margin-top: 24px; font-size: 13px; color: #64748b;">Hormat kami,<br><strong>' + escapeHtml_(CONFIG.COMPANY_NAME) + '</strong></p>',
@@ -302,12 +308,13 @@ function sendConfirmationEmail_(info) {
 
   const plainBody =
     'Yth. Bapak/Ibu ' + info.namaPic + ',\n\n' +
-    'Pendaftaran vendor Anda telah kami terima.\n' +
+    'Pendaftaran vendor Anda di PT Etos Kreatif Indonesia telah kami terima.\n' +
     'ID Registrasi: ' + info.regId + '\n' +
-    'Nama Perusahaan: ' + info.namaPerusahaan + '\n' +
+    'Jenis Vendor: ' + info.jenisVendor + '\n' +
+    'Nama Perusahaan / Vendor: ' + info.namaPerusahaan + '\n' +
     'Kategori Usaha: ' + info.kategoriUsaha + '\n' +
     'Waktu Daftar: ' + info.timestamp + '\n' +
-    'Dokumen: ' + info.fileName + ' (' + info.fileSizeMB + ' MB)\n' +
+    'Arsip Dokumen: ' + info.fileName + ' (' + info.fileSizeMB + ' MB)\n' +
     'Status: ' + info.status + '\n\n' +
     'PERINGATAN ANTI-PENIPUAN: Proses registrasi vendor 100% GRATIS tanpa biaya apa pun.\n\n' +
     'Hormat kami,\n' + CONFIG.COMPANY_NAME;
@@ -320,9 +327,6 @@ function sendConfirmationEmail_(info) {
   });
 }
 
-/**
- * Helper: Membuat JSON response untuk Web App.
- */
 function createJsonResponse(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
@@ -330,12 +334,14 @@ function createJsonResponse(obj) {
 }
 
 /**
- * Helper: Cek magic bytes "%PDF-" di awal byte array.
+ * Cek magic bytes arsip ZIP ("PK", yaitu ASCII 80 dan 75).
  */
-function isValidPdfSignature_(bytes) {
-  if (!bytes || bytes.length < 5) return false;
-  // Byte signed di GAS berkisar -128..127; ASCII %PDF- adalah [37, 80, 68, 70, 45]
-  return bytes[0] === 37 && bytes[1] === 80 && bytes[2] === 68 && bytes[3] === 70 && bytes[4] === 45;
+function isValidZipSignature_(bytes) {
+  if (!bytes || bytes.length < 4) return false;
+  return bytes[0] === 80 && bytes[1] === 75 &&
+    ((bytes[2] === 3 && bytes[3] === 4) ||
+     (bytes[2] === 5 && bytes[3] === 6) ||
+     (bytes[2] === 7 && bytes[3] === 8));
 }
 
 function sanitizeText_(str) {
@@ -363,10 +369,6 @@ function escapeHtml_(str) {
     .replace(/'/g, '&#39;');
 }
 
-/**
- * Jalankan fungsi ini SEKALI secara manual dari editor Apps Script
- * untuk memicu dialog izin (OAuth consent) Drive, Sheets, dan MailApp sebelum deploy.
- */
 function authorizePermissions() {
   const folder = DriveApp.getFolderById(CONFIG.PARENT_FOLDER_ID);
   const sheet = getOrCreateVendorsSheet_();
