@@ -208,10 +208,11 @@ function doPost(e) {
     const regId = 'REG-' + Utilities.formatDate(now, CONFIG.TIMEZONE, 'yyyyMMdd') + '-' +
       Math.floor(1000 + Math.random() * 9000);
 
-    // 4. Buat folder baru di Google Drive dengan format: YYYY-MM-DD - Nama Perusahaan
+    // 4. Auto-sort ke sub-folder kategori usaha, lalu buat folder vendor: YYYY-MM-DD - Nama Perusahaan
     const parentFolder = DriveApp.getFolderById(CONFIG.PARENT_FOLDER_ID);
-    const folderName = datePrefix + ' - ' + namaPerusahaan;
-    const vendorFolder = parentFolder.createFolder(folderName);
+    const categoryFolder = getOrCreateCategoryFolder_(parentFolder, kategoriUsaha);
+    const folderName = datePrefix + ' - ' + sanitizeFileName_(namaPerusahaan);
+    const vendorFolder = categoryFolder.createFolder(folderName);
 
     // 5. Simpan file ZIP ke dalam folder baru tersebut
     // Google Drive mendukung preview isi file .zip secara langsung tanpa perlu ekstrak manual
@@ -269,6 +270,7 @@ function doPost(e) {
         timestamp: timestampWib,
         jenisVendor: jenisVendor,
         namaPerusahaan: namaPerusahaan,
+        categoryFolderName: categoryFolder.getName(),
         folderName: folderName,
         folderUrl: folderUrl,
         fileUrl: savedFile.getUrl(),
@@ -369,6 +371,21 @@ function sendConfirmationEmail_(info) {
     body: plainBody,
     htmlBody: htmlBody
   });
+}
+
+function getOrCreateCategoryFolder_(parentFolder, categoryName) {
+  const cleanCategory = sanitizeFileName_(categoryName || 'Lainnya');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const existing = parentFolder.getFoldersByName(cleanCategory);
+    if (existing.hasNext()) {
+      return existing.next();
+    }
+    return parentFolder.createFolder(cleanCategory);
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function createJsonResponse(obj) {
