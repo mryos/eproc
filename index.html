@@ -296,10 +296,10 @@
             </label>
 
             <p id="syaratRingkasBadanUsaha" class="text-sm text-slate-500">
-              Isi arsip .ZIP: Akta Pendirian &amp; Perubahan Terakhir (+ SK Kemenkumham), NIB (OSS RBA &amp; KBLI), NPWP Badan &amp; SPPKP, Company Profile, dan KTP Direktur/PIC.
+              Isi arsip .ZIP: Akta Pendirian &amp; Perubahan Terakhir (+ SK Kemenkumham), NIB (OSS RBA &amp; KBLI), NPWP Badan &amp; SPPKP, Company Profile, KTP Direktur/PIC, dan Pakta Integritas.
             </p>
             <p id="syaratRingkasIndividu" class="hidden text-sm text-slate-500">
-              Isi arsip .ZIP: Scan/foto <strong>KTP</strong> yang masih berlaku dan <strong>NPWP Pribadi</strong> (opsional: portofolio atau NIB perorangan).
+              Isi arsip .ZIP: Scan/foto <strong>KTP</strong> yang masih berlaku, <strong>NPWP Pribadi</strong>, dan Pakta Integritas (opsional: portofolio atau NIB perorangan).
             </p>
 
             <div id="dropzone" class="border border-slate-300 bg-white rounded-md px-4 py-3.5 hover:border-ethos-blue transition cursor-pointer">
@@ -344,9 +344,12 @@
                 Saya menyatakan seluruh data dan dokumen yang diunggah benar serta menyetujui
               </label>
               <button type="button" data-tab="kebijakan" class="nav-tab-trigger text-ethos-blue hover:underline font-medium">
-                Kebijakan Seleksi, Anti-Gratifikasi, &amp; Pakta Integritas
+                Kebijakan Seleksi, Anti-Gratifikasi, &amp; Draft Pakta Integritas
               </button>
               <span>PT Etos Kreatif Indonesia.</span>
+              <button type="button" id="jumpToPaktaBtn" class="ml-1 text-ethos-blue hover:underline font-semibold">
+                (Unduh / Lihat Draft)
+              </button>
             </div>
           </div>
 
@@ -451,6 +454,7 @@
                 <li><strong>NPWP Badan Usaha</strong> &amp; <strong>SPPKP</strong> (jika PKP).</li>
                 <li><strong>Company Profile</strong> (struktur organisasi, alamat, &amp; portofolio).</li>
                 <li><strong>KTP Direktur / PIC</strong> yang masih berlaku.</li>
+                <li><strong>Pakta Integritas</strong> bermeterai &amp; bertanda tangan (<button type="button" class="jump-pakta-btn text-ethos-blue hover:underline font-semibold">lihat &amp; sesuaikan draft</button>).</li>
               </ul>
             </div>
 
@@ -459,6 +463,7 @@
               <ul class="space-y-2 text-sm text-slate-600 list-disc pl-4 leading-relaxed">
                 <li><strong>KTP (Kartu Tanda Penduduk)</strong> yang masih berlaku.</li>
                 <li><strong>NPWP Pribadi</strong> yang terdaftar dan terbaca jelas.</li>
+                <li><strong>Pakta Integritas</strong> bermeterai &amp; bertanda tangan (<button type="button" class="jump-pakta-btn text-ethos-blue hover:underline font-semibold">lihat &amp; sesuaikan draft</button>).</li>
                 <li><em>Opsional:</em> NIB Perorangan, portofolio hasil kerja, atau surat keterangan usaha jika tersedia.</li>
               </ul>
             </div>
@@ -522,6 +527,71 @@
                 <li>Pemilihan pemasok dilakukan secara objektif berdasarkan harga yang kompetitif, kualitas sesuai standar mutu perusahaan, dan keandalan layanan pengiriman.</li>
                 <li>Perusahaan mengutamakan pemasok yang merupakan sumber langsung (produsen, <em>principal</em>, atau distributor resmi), bukan melalui perantara.</li>
               </ul>
+            </div>
+          </div>
+
+          <!-- Draft Pakta Integritas (Dapat Disesuaikan) -->
+          <div id="draft-pakta-integritas" class="p-6 space-y-4 bg-white">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-ethos-navy">Draft Pakta Integritas Rekanan</h2>
+                <p class="text-sm text-slate-500 mt-0.5">
+                  Isi draft di bawah ini <strong>dapat disesuaikan</strong> (kop surat, kota, tanggal, nama, dan jabatan) sebelum ditandatangani di atas meterai dan dilampirkan ke dalam arsip <code>.zip</code>.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+                <button type="button" id="downloadPaktaDocBtn" class="px-4 py-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-ethos-navy text-sm font-semibold transition">
+                  Unduh Draft (.doc)
+                </button>
+                <button type="button" id="printPaktaBtn" class="px-4 py-2 rounded-md bg-ethos-blue hover:bg-ethos-blueDark text-white text-sm font-semibold transition">
+                  Cetak / Simpan PDF
+                </button>
+              </div>
+            </div>
+
+            <!-- Keterangan Editable Inputs -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-md bg-slate-50 border border-slate-200">
+              <div>
+                <label for="paktaCityDate" class="block text-xs font-semibold text-slate-600 mb-1">Kota &amp; Tanggal (dapat diubah)</label>
+                <input type="text" id="paktaCityDate" value="Surabaya, 04 Desember 2026" class="w-full px-3 py-1.5 rounded border border-slate-300 bg-white text-sm focus:border-ethos-blue outline-none" />
+              </div>
+              <div>
+                <label for="paktaSignerName" class="block text-xs font-semibold text-slate-600 mb-1">Nama Penandatangan (dapat diubah)</label>
+                <input type="text" id="paktaSignerName" placeholder="Nama Lengkap Direktur / PIC" class="w-full px-3 py-1.5 rounded border border-slate-300 bg-white text-sm focus:border-ethos-blue outline-none" />
+              </div>
+              <div>
+                <label for="paktaSignerRole" class="block text-xs font-semibold text-slate-600 mb-1">Jabatan (dapat diubah)</label>
+                <input type="text" id="paktaSignerRole" placeholder="Direktur / Pemilik Usaha" class="w-full px-3 py-1.5 rounded border border-slate-300 bg-white text-sm focus:border-ethos-blue outline-none" />
+              </div>
+            </div>
+
+            <!-- Document Preview Box -->
+            <div id="paktaDocumentPreview" class="p-6 sm:p-8 rounded-md border border-slate-300 bg-white text-slate-800 space-y-4 text-sm leading-relaxed">
+              <h3 class="text-center font-bold text-base tracking-wide text-slate-900 uppercase">PAKTA INTEGRITAS</h3>
+
+              <p>
+                Kami yang bertanda tangan dibawah ini dalam rangka Pendaftaran Penyedia Pengadaan Barang dan/atau Jasa di Lingkungan PT. Etos Kreatif Indonesia dengan ini menyatakan sebagai berikut:
+              </p>
+
+              <ol class="list-decimal pl-5 space-y-2">
+                <li>Tidak akan melakukan praktik Kolusi, Korupsi, dan Nepotisme (KKN);</li>
+                <li>Akan melaporkan kepada pihak yang berwajib/berwenang apabila mengetahui ada indikasi KKN didalam proses Pengadaan Barang dan/atau Jasa di Lingkungan PT. Etos Kreatif Indonesia;</li>
+                <li>Menyatakan dan menjamin kerahasiaan dalam waktu yang tidak terbatas serta melakukan usaha yang terbaik untuk menjaga kerahasiaan dari Informasi yang diperoleh selama proses Pengadaan Barang dan/atau Jasa di Lingkungan PT. Etos Kreatif Indonesia;</li>
+                <li>Dalam proses Pengadaan Barang dan/atau Jasa di Lingkungan PT. Etos Kreatif Indonesia, kami berjanji akan melaksanakan tugas secara bersih, transparan, dan profesional dalam arti akan mengerahkan segala kemampuan dan sumber daya secara optimal untuk memberikan hasil kerja terbaik, mulai dari penyiapan penawaran, pelaksanaan dan penyelesaian Pengadaan Barang dan/atau Jasa di Lingkungan PT. Etos Kreatif Indonesia;</li>
+                <li>Dalam melaksanakan pekerjaan, kami sanggup melaksanakan pekerjaan sesuai spesifikasi mutu dan kualitas yang ditentukan oleh PT. Etos Kreatif Indonesia;</li>
+                <li>Apabila saya melanggar hal-hal yang telah saya nyatakan dalam pakta integritas ini, saya bersedia dikenakan sanksi moral, sanksi administrasi serta dituntut ganti rugi dan pidana sesuai dengan peraturan perundang-undangan yang berlaku.</li>
+              </ol>
+
+              <div class="pt-4 flex justify-end">
+                <div class="w-64 text-left space-y-12">
+                  <p id="previewCityDate">Surabaya, 04 Desember 2026</p>
+                  <p class="text-xs italic text-slate-500">E Materai / Materai Fisik + Tanda Tangan + Stempel</p>
+                  <div>
+                    <p id="previewSignerName" class="font-semibold text-slate-900">Nama</p>
+                    <p id="previewSignerRole" class="text-slate-600">Jabatan</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -790,6 +860,107 @@
       if (e.key === 'Escape' && !flowModal.classList.contains('hidden')) {
         closeFlowModal();
       }
+    });
+
+    // Draft Pakta Integritas Controls (Live Preview, Download .doc, Print PDF)
+    const jumpToPaktaBtn = document.getElementById('jumpToPaktaBtn');
+    const jumpPaktaBtns = document.querySelectorAll('.jump-pakta-btn');
+    const paktaCityDate = document.getElementById('paktaCityDate');
+    const paktaSignerName = document.getElementById('paktaSignerName');
+    const paktaSignerRole = document.getElementById('paktaSignerRole');
+    const previewCityDate = document.getElementById('previewCityDate');
+    const previewSignerName = document.getElementById('previewSignerName');
+    const previewSignerRole = document.getElementById('previewSignerRole');
+    const downloadPaktaDocBtn = document.getElementById('downloadPaktaDocBtn');
+    const printPaktaBtn = document.getElementById('printPaktaBtn');
+
+    function openPaktaDraft() {
+      switchTab('kebijakan');
+      setTimeout(() => {
+        const target = document.getElementById('draft-pakta-integritas');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    if (jumpToPaktaBtn) jumpToPaktaBtn.addEventListener('click', openPaktaDraft);
+    jumpPaktaBtns.forEach((btn) => btn.addEventListener('click', openPaktaDraft));
+
+    function syncPaktaPreview() {
+      previewCityDate.textContent = paktaCityDate.value.trim() || 'Surabaya, 04 Desember 2026';
+      previewSignerName.textContent = paktaSignerName.value.trim() || 'Nama';
+      previewSignerRole.textContent = paktaSignerRole.value.trim() || 'Jabatan';
+    }
+
+    paktaCityDate.addEventListener('input', syncPaktaPreview);
+    paktaSignerName.addEventListener('input', syncPaktaPreview);
+    paktaSignerRole.addEventListener('input', syncPaktaPreview);
+
+    function buildPaktaHtmlDocument() {
+      const cityDate = (paktaCityDate.value.trim() || 'Surabaya, 04 Desember 2026')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const signerName = (paktaSignerName.value.trim() || 'Nama')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const signerRole = (paktaSignerRole.value.trim() || 'Jabatan')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+      return `<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pakta Integritas - PT Etos Kreatif Indonesia</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; line-height: 1.55; color: #111827; margin: 48px 56px; }
+  h1 { text-align: center; font-size: 13pt; margin-bottom: 20px; }
+  ol { padding-left: 20px; }
+  li { margin-bottom: 8px; text-align: justify; }
+  .sign-wrap { width: 100%; margin-top: 36px; }
+  .sign-box { width: 260px; margin-left: auto; }
+  .materai { font-size: 9pt; font-style: italic; color: #4b5563; margin: 44px 0; }
+</style>
+</head>
+<body>
+  <h1>PAKTA INTEGRITAS</h1>
+  <p>Kami yang bertanda tangan dibawah ini dalam rangka Pendaftaran Penyedia Pengadaan Barang dan/atau Jasa di Lingkungan PT. Etos Kreatif Indonesia dengan ini menyatakan sebagai berikut:</p>
+  <ol>
+    <li>Tidak akan melakukan praktik Kolusi, Korupsi, dan Nepotisme (KKN);</li>
+    <li>Akan melaporkan kepada pihak yang berwajib/berwenang apabila mengetahui ada indikasi KKN didalam proses Pengadaan Barang dan/atau Jasa di Lingkungan PT. Etos Kreatif Indonesia;</li>
+    <li>Menyatakan dan menjamin kerahasiaan dalam waktu yang tidak terbatas serta melakukan usaha yang terbaik untuk menjaga kerahasiaan dari Informasi yang diperoleh selama proses Pengadaan Barang dan/atau Jasa di Lingkungan PT. Etos Kreatif Indonesia;</li>
+    <li>Dalam proses Pengadaan Barang dan/atau Jasa di Lingkungan PT. Etos Kreatif Indonesia, kami berjanji akan melaksanakan tugas secara bersih, transparan, dan profesional dalam arti akan mengerahkan segala kemampuan dan sumber daya secara optimal untuk memberikan hasil kerja terbaik, mulai dari penyiapan penawaran, pelaksanaan dan penyelesaian Pengadaan Barang dan/atau Jasa di Lingkungan PT. Etos Kreatif Indonesia;</li>
+    <li>Dalam melaksanakan pekerjaan, kami sanggup melaksanakan pekerjaan sesuai spesifikasi mutu dan kualitas yang ditentukan oleh PT. Etos Kreatif Indonesia;</li>
+    <li>Apabila saya melanggar hal-hal yang telah saya nyatakan dalam pakta integritas ini, saya bersedia dikenakan sanksi moral, sanksi administrasi serta dituntut ganti rugi dan pidana sesuai dengan peraturan perundang-undangan yang berlaku.</li>
+  </ol>
+  <div class="sign-wrap">
+    <div class="sign-box">
+      <p>${cityDate}</p>
+      <p class="materai">E Materai / Materai Fisik + Tanda Tangan + Stempel</p>
+      <p><strong>${signerName}</strong><br>${signerRole}</p>
+    </div>
+  </div>
+</body>
+</html>`;
+    }
+
+    downloadPaktaDocBtn.addEventListener('click', () => {
+      const htmlContent = buildPaktaHtmlDocument();
+      const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Draft-Pakta-Integritas-PT-Etos-Kreatif-Indonesia.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    printPaktaBtn.addEventListener('click', () => {
+      const printWin = window.open('', '_blank', 'width=850,height=900');
+      if (!printWin) return;
+      printWin.document.open();
+      printWin.document.write(buildPaktaHtmlDocument());
+      printWin.document.close();
+      printWin.focus();
+      setTimeout(() => printWin.print(), 250);
     });
 
     function switchTab(tabName) {
