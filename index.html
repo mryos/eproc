@@ -650,18 +650,12 @@
       <section id="tab-produk" class="tab-panel hidden bg-white rounded-md border border-slate-200 overflow-hidden">
         <div class="px-6 py-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl sm:text-2xl font-bold text-ethos-navy">Portofolio Produk PT Etos Kreatif Indonesia</h1>
+            <h1 class="text-xl sm:text-2xl font-bold text-ethos-navy">Produk PT Etos Kreatif Indonesia</h1>
             <p class="text-sm sm:text-base text-slate-500 mt-1">
               Referensi lini produk kesehatan, herbal, dan perawatan kulit di lingkungan ekosistem Ethos.
             </p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <input
-              type="search"
-              id="productSearch"
-              placeholder="Cari nama produk..."
-              class="px-3.5 py-2 rounded-md border border-slate-300 text-sm focus:ring-2 focus:ring-ethos-blue/25 focus:border-ethos-blue outline-none"
-            />
+          <div class="flex items-center">
             <select id="productCategoryFilter" class="px-3.5 py-2 rounded-md border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-ethos-blue/25 focus:border-ethos-blue outline-none">
               <option value="ALL">Semua Kategori</option>
               <option value="Susu &amp; Serealia">Susu &amp; Serealia</option>
@@ -1220,20 +1214,13 @@
     ];
 
     const productGrid = document.getElementById('productGrid');
-    const productSearch = document.getElementById('productSearch');
     const productCategoryFilter = document.getElementById('productCategoryFilter');
 
     function renderProducts() {
-      const keyword = (productSearch.value || '').toLowerCase().trim();
       const catFilter = productCategoryFilter.value;
 
       const filtered = ETHOS_PRODUCTS.filter((item) => {
-        const matchKeyword =
-          item.name.toLowerCase().includes(keyword) ||
-          item.desc.toLowerCase().includes(keyword) ||
-          item.category.toLowerCase().includes(keyword);
-        const matchCat = catFilter === 'ALL' || item.category === catFilter;
-        return matchKeyword && matchCat;
+        return catFilter === 'ALL' || item.category === catFilter;
       });
 
       if (filtered.length === 0) {
@@ -1267,7 +1254,6 @@
         .join('');
     }
 
-    productSearch.addEventListener('input', renderProducts);
     productCategoryFilter.addEventListener('change', renderProducts);
     renderProducts();
 
