@@ -30,7 +30,15 @@ const CONFIG = {
   TIMEZONE: 'Asia/Jakarta',
 
   // Batas ukuran file maksimal (25 MB dalam bytes)
-  MAX_FILE_SIZE_BYTES: 25 * 1024 * 1024
+  MAX_FILE_SIZE_BYTES: 25 * 1024 * 1024,
+
+  // Anti-Spam: durasi minimum pengisian form (ms) & jeda kirim ulang per email (detik)
+  MIN_SUBMIT_MS: 3000,
+  RATE_LIMIT_SECONDS: 60,
+
+  // Opsional: isi Secret Key Cloudflare Turnstile jika ingin verifikasi CAPTCHA Turnstile aktif.
+  // Biarkan kosong '' untuk mengandalkan Honeypot + Timing Guard + Rate Limit saja.
+  TURNSTILE_SECRET_KEY: ''
 };
 
 const SHEET_HEADERS = [
@@ -89,6 +97,31 @@ function doPost(e) {
         status: 'error',
         message: 'Akses ditolak: API Key tidak valid.'
       });
+    }
+
+    // 1b. Anti-Spam: Honeypot & Timing Guard
+    if (payload.hpField && String(payload.hpField).trim() !== '') {
+      return createJsonResponse({
+        status: 'error',
+        message: 'Permintaan ditolak oleh filter anti-spam.'
+      });
+    }
+
+    if (typeof payload.elapsedMs === 'number' && payload.elapsedMs < CONFIG.MIN_SUBMIT_MS) {
+      return createJsonResponse({
+        status: 'error',
+        message: 'Pengiriman terlalu cepat. Mohon ulangi beberapa detik lagi.'
+      });
+    }
+
+    // 1c. Opsional: Verifikasi Cloudflare Turnstile jika TURNSTILE_SECRET_KEY diisi
+    if (CONFIG.TURNSTILE_SECRET_KEY) {
+      if (!verifyTurnstileToken_(payload.turnstileToken)) {
+        return createJsonResponse({
+          status: 'error',
+          message: 'Verifikasi keamanan (Turnstile) gagal atau kedaluwarsa. Silakan muat ulang verifikasi.'
+        });
+      }
     }
 
     // 2. Validasi kelengkapan field wajib
@@ -156,6 +189,17 @@ function doPost(e) {
         message: 'File yang diunggah bukan arsip .ZIP yang valid.'
       });
     }
+
+    // 3b. Rate-limit ringan per email (mencegah spam berulang dalam 60 detik)
+    const cache = CacheService.getScriptCache();
+    const rateKey = 'reg_cd_' + Utilities.base64EncodeWebSafe(email.toLowerCase()).slice(0, 40);
+    if (cache.get(rateKey)) {
+      return createJsonResponse({
+        status: 'error',
+        message: 'Pendaftaran untuk email ini baru saja dikirim. Mohon tunggu 1 menit sebelum mengirim ulang.'
+      });
+    }
+    cache.put(rateKey, '1', CONFIG.RATE_LIMIT_SECONDS);
 
     const fileSizeMB = (fileBytes.length / (1024 * 1024)).toFixed(2);
     const now = new Date();
@@ -331,6 +375,28 @@ function createJsonResponse(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+/**
+ * Verifikasi token Cloudflare Turnstile (opsional saat TURNSTILE_SECRET_KEY diisi).
+ */
+function verifyTurnstileToken_(token) {
+  if (!token || String(token).trim() === '') return false;
+  try {
+    const res = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'post',
+      payload: {
+        secret: CONFIG.TURNSTILE_SECRET_KEY,
+        response: String(token)
+      },
+      muteHttpExceptions: true
+    });
+    const data = JSON.parse(res.getContentText() || '{}');
+    return data.success === true;
+  } catch (err) {
+    Logger.log('Turnstile verify error: ' + err.message);
+    return false;
+  }
 }
 
 /**

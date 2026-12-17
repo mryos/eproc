@@ -345,6 +345,15 @@
             </div>
           </div>
 
+          <!-- Anti-Spam Honeypot (tersembunyi untuk pengguna, menjebak bot) -->
+          <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+            <label for="websiteUrl">Website Perusahaan</label>
+            <input type="text" id="websiteUrl" name="websiteUrl" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <!-- Opsional: Container Widget Cloudflare Turnstile (otomatis muncul jika TURNSTILE_SITE_KEY diisi) -->
+          <div id="turnstileContainer" class="hidden pt-1"></div>
+
           <!-- Submit Button -->
           <div class="pt-2">
             <button
@@ -634,8 +643,13 @@
     const GAS_WEB_APP_URL = 'https://script.google.com/a/macros/ethoskreatif.co.id/s/AKfycbzCj6kNA5N-BdhFsNdf-6QOxkFG2nfrUjfHICzmTVa0AWBPXiVtFW8vxkyYmV7cg_YD/exec';
     const API_KEY = 'GANTI_DENGAN_API_KEY_RAHASIA_ANDA_2026';
 
+    // Opsional: isi Site Key Cloudflare Turnstile jika ingin menampilkan widget Turnstile.
+    // Jika dibiarkan '', portal menggunakan proteksi Honeypot + Timing Guard tanpa mengganggu pengguna.
+    const TURNSTILE_SITE_KEY = '';
+
     const MAX_FILE_SIZE_MB = 25;
     const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
+    const MIN_SUBMIT_MS = 3000;
 
     // Navigation Tabs Logic
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -834,11 +848,32 @@
     const submitSpinner = document.getElementById('submitSpinner');
     const submitBtnText = document.getElementById('submitBtnText');
     const uploadProgressNote = document.getElementById('uploadProgressNote');
+    const honeypotInput = document.getElementById('websiteUrl');
+    const turnstileContainer = document.getElementById('turnstileContainer');
 
     document.getElementById('currentYear').textContent = new Date().getFullYear();
 
     let validatedFile = null;
     let isSubmitting = false;
+    let formLoadedAt = Date.now();
+    let turnstileWidgetId = null;
+
+    if (TURNSTILE_SITE_KEY) {
+      turnstileContainer.classList.remove('hidden');
+      const tsScript = document.createElement('script');
+      tsScript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      tsScript.async = true;
+      tsScript.defer = true;
+      tsScript.onload = () => {
+        if (window.turnstile) {
+          turnstileWidgetId = window.turnstile.render('#turnstileContainer', {
+            sitekey: TURNSTILE_SITE_KEY,
+            theme: 'light'
+          });
+        }
+      };
+      document.head.appendChild(tsScript);
+    }
 
     dropzone.addEventListener('click', (e) => {
       if (isSubmitting) return;
@@ -980,7 +1015,7 @@
         uploadProgressNote.classList.remove('hidden');
       } else {
         submitSpinner.classList.add('hidden');
-        submitBtnText.textContent = 'Kirim Pendaftaran Vendor';
+        submitBtnText.textContent = 'Kirim Pendaftaran';
         uploadProgressNote.classList.add('hidden');
       }
     }
@@ -1005,6 +1040,30 @@
       if (GAS_WEB_APP_URL.includes('GANTI_DENGAN_URL_WEB_APP')) {
         showFormAlert('Konfigurasi belum selesai: URL Google Apps Script Web App belum diisi.');
         return;
+      }
+
+      // Anti-Spam Check 1: Honeypot
+      const hpValue = honeypotInput ? honeypotInput.value.trim() : '';
+      if (hpValue !== '') {
+        showFormAlert('Pengiriman diblokir oleh sistem anti-spam.');
+        return;
+      }
+
+      // Anti-Spam Check 2: Minimum Timing Guard
+      const elapsedMs = Date.now() - formLoadedAt;
+      if (elapsedMs < MIN_SUBMIT_MS) {
+        showFormAlert('Pengiriman terlalu cepat. Mohon tunggu beberapa detik lalu kirim ulang.');
+        return;
+      }
+
+      // Anti-Spam Check 3: Turnstile (jika TURNSTILE_SITE_KEY dikonfigurasi)
+      let turnstileToken = '';
+      if (TURNSTILE_SITE_KEY) {
+        turnstileToken = window.turnstile ? window.turnstile.getResponse(turnstileWidgetId) : '';
+        if (!turnstileToken) {
+          showFormAlert('Mohon selesaikan verifikasi keamanan sebelum mengirim pendaftaran.');
+          return;
+        }
       }
 
       const jenisVendor = getSelectedVendorType();
@@ -1052,7 +1111,10 @@
           whatsapp,
           alamat,
           fileName: validatedFile.name,
-          fileData: base64Data
+          fileData: base64Data,
+          hpField: hpValue,
+          elapsedMs,
+          turnstileToken
         };
 
         const response = await fetch(GAS_WEB_APP_URL, {
@@ -1080,6 +1142,9 @@
         successPanel.classList.remove('hidden');
       } catch (err) {
         showFormAlert('Terjadi kesalahan saat mengirim pendaftaran: ' + err.message);
+        if (TURNSTILE_SITE_KEY && window.turnstile && turnstileWidgetId !== null) {
+          window.turnstile.reset(turnstileWidgetId);
+        }
       } finally {
         setLoadingState(false);
       }
@@ -1091,6 +1156,10 @@
       clearSelectedFile();
       hideFileError();
       hideFormAlert();
+      formLoadedAt = Date.now();
+      if (TURNSTILE_SITE_KEY && window.turnstile && turnstileWidgetId !== null) {
+        window.turnstile.reset(turnstileWidgetId);
+      }
       successPanel.classList.add('hidden');
       vendorForm.classList.remove('hidden');
     });
