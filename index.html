@@ -648,34 +648,12 @@
       <!-- TAB 6: PRODUK ETHOS (DATA DARI ETHOS.CO.ID/ID/PRODUK/)                -->
       <!-- ===================================================================== -->
       <section id="tab-produk" class="tab-panel hidden bg-white rounded-md border border-slate-200 overflow-hidden">
-        <div class="px-6 py-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h1 class="text-xl sm:text-2xl font-bold text-ethos-navy">Produk PT Etos Kreatif Indonesia</h1>
-            <p class="text-sm sm:text-base text-slate-500 mt-1">
-              Referensi lini produk kesehatan, herbal, dan perawatan kulit di lingkungan ekosistem Ethos.
-            </p>
-          </div>
-          <div class="flex items-center">
-            <select id="productCategoryFilter" class="px-3.5 py-2 rounded-md border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-ethos-blue/25 focus:border-ethos-blue outline-none">
-              <option value="ALL">Semua Kategori</option>
-              <option value="Susu &amp; Serealia">Susu &amp; Serealia</option>
-              <option value="Madu &amp; Herbal">Madu &amp; Herbal</option>
-              <option value="Skincare">Skincare</option>
-            </select>
-          </div>
+        <div class="px-6 py-5 border-b border-slate-200">
+          <h1 class="text-xl sm:text-2xl font-bold text-ethos-navy">Produk PT Etos Kreatif Indonesia</h1>
         </div>
 
-        <div class="p-6 space-y-5">
+        <div class="p-6">
           <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-
-          <div class="rounded-md bg-white border border-slate-200 p-4 text-sm text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span>
-              Calon vendor penyedia bahan baku, kemasan, logistik, maupun jasa pendukung produk di atas dapat mendaftar melalui portal ini.
-            </span>
-            <button type="button" data-tab="registrasi" class="nav-tab-trigger text-ethos-blue font-semibold hover:underline flex-shrink-0 text-left">
-              Registrasi Vendor &rarr;
-            </button>
-          </div>
         </div>
       </section>
 
@@ -1214,22 +1192,9 @@
     ];
 
     const productGrid = document.getElementById('productGrid');
-    const productCategoryFilter = document.getElementById('productCategoryFilter');
 
     function renderProducts() {
-      const catFilter = productCategoryFilter.value;
-
-      const filtered = ETHOS_PRODUCTS.filter((item) => {
-        return catFilter === 'ALL' || item.category === catFilter;
-      });
-
-      if (filtered.length === 0) {
-        productGrid.innerHTML =
-          '<div class="col-span-full py-8 text-center text-sm text-slate-500 border border-slate-200 rounded-md">Tidak ada produk yang sesuai filter.</div>';
-        return;
-      }
-
-      productGrid.innerHTML = filtered
+      productGrid.innerHTML = ETHOS_PRODUCTS
         .map(
           (item) => `
           <article class="border border-slate-200 rounded-md bg-white overflow-hidden flex flex-col">
@@ -1254,7 +1219,6 @@
         .join('');
     }
 
-    productCategoryFilter.addEventListener('change', renderProducts);
     renderProducts();
 
     // Jenis Vendor Toggle (Badan Usaha vs Individu)
