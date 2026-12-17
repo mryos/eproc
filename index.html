@@ -72,9 +72,6 @@
           <button type="button" data-tab="produk" class="nav-tab-btn h-full inline-flex items-center border-b-2 border-transparent text-slate-600 hover:text-ethos-navy transition">
             Produk Ethos
           </button>
-          <button type="button" data-tab="prosedur" class="nav-tab-btn h-full inline-flex items-center border-b-2 border-transparent text-slate-600 hover:text-ethos-navy transition">
-            Syarat &amp; Prosedur
-          </button>
           <button type="button" data-tab="kebijakan" class="nav-tab-btn h-full inline-flex items-center border-b-2 border-transparent text-slate-600 hover:text-ethos-navy transition">
             Kebijakan &amp; Anti-Gratifikasi
           </button>
@@ -101,9 +98,6 @@
         </button>
         <button type="button" data-tab="produk" class="nav-tab-btn px-3 py-2 rounded-md text-left text-slate-600 hover:bg-slate-50">
           Produk Ethos
-        </button>
-        <button type="button" data-tab="prosedur" class="nav-tab-btn px-3 py-2 rounded-md text-left text-slate-600 hover:bg-slate-50">
-          Syarat &amp; Prosedur
         </button>
         <button type="button" data-tab="kebijakan" class="nav-tab-btn px-3 py-2 rounded-md text-left text-slate-600 hover:bg-slate-50">
           Kebijakan &amp; Anti-Gratifikasi
@@ -295,18 +289,52 @@
             </div>
           </div>
 
-          <!-- Upload 1 File ZIP -->
-          <div class="space-y-2">
-            <label class="block text-sm font-semibold text-slate-700">
-              Dokumen Legalitas (.ZIP, Maks. 25 MB) <span class="text-red-600">*</span>
-            </label>
+          <!-- Upload 1 File ZIP + Ringkasan Syarat & Prosedur -->
+          <div id="syaratDokumenBox" class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="block text-sm font-semibold text-slate-700">
+                Dokumen Legalitas (.ZIP, Maks. 25 MB) <span class="text-red-600">*</span>
+              </label>
+              <button type="button" id="toggleProsedurBtn" class="text-xs sm:text-sm font-medium text-ethos-blue hover:underline">
+                Lihat rincian syarat &amp; prosedur
+              </button>
+            </div>
 
             <p id="syaratRingkasBadanUsaha" class="text-sm text-slate-500">
-              Isi arsip .ZIP: Akta Pendirian &amp; Perubahan Terakhir (+ SK Kemenkumham), NIB (OSS RBA &amp; KBLI), NPWP Badan &amp; SPPKP, Company Profile, KTP Direktur/PIC, dan Pakta Integritas.
+              Kemas dalam 1 file <code>.zip</code>: Akta Pendirian &amp; Perubahan Terakhir (+ SK Kemenkumham), NIB (OSS RBA &amp; KBLI), NPWP Badan &amp; SPPKP, Company Profile, KTP Direktur/PIC, dan Pakta Integritas.
             </p>
             <p id="syaratRingkasIndividu" class="hidden text-sm text-slate-500">
-              Isi arsip .ZIP: Scan/foto <strong>KTP</strong> yang masih berlaku, <strong>NPWP Pribadi</strong>, dan Pakta Integritas (opsional: portofolio atau NIB perorangan).
+              Kemas dalam 1 file <code>.zip</code>: Scan/foto <strong>KTP</strong> yang masih berlaku, <strong>NPWP Pribadi</strong>, dan Pakta Integritas (opsional: portofolio atau NIB perorangan).
             </p>
+
+            <!-- Ringkasan Prosedur & Checklist Lengkap (Expandable) -->
+            <div id="prosedurDetailPanel" class="hidden rounded-md border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 space-y-3">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <h3 class="font-bold text-ethos-navy mb-1.5">A. Badan Usaha (PT / CV)</h3>
+                  <ul class="list-disc pl-4 space-y-1 text-xs sm:text-sm">
+                    <li><strong>Akta Pendirian</strong> &amp; SK Kemenkumham.</li>
+                    <li><strong>Akta Perubahan Terakhir</strong> &amp; SK (jika ada).</li>
+                    <li><strong>NIB (OSS RBA)</strong> aktif beserta lampiran KBLI.</li>
+                    <li><strong>NPWP Badan</strong> &amp; <strong>SPPKP</strong> (jika PKP).</li>
+                    <li><strong>Company Profile</strong> (struktur &amp; portofolio).</li>
+                    <li><strong>KTP Direktur / PIC</strong> yang masih berlaku.</li>
+                    <li><strong>Pakta Integritas</strong> bermeterai (<button type="button" class="jump-pakta-btn text-ethos-blue hover:underline font-medium">lihat draft</button>).</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 class="font-bold text-ethos-navy mb-1.5">B. Vendor Individu &amp; Prosedur</h3>
+                  <ul class="list-disc pl-4 space-y-1 text-xs sm:text-sm mb-2.5">
+                    <li><strong>KTP</strong> masih berlaku &amp; <strong>NPWP Pribadi</strong>.</li>
+                    <li><strong>Pakta Integritas</strong> bermeterai (<button type="button" class="jump-pakta-btn text-ethos-blue hover:underline font-medium">lihat draft</button>).</li>
+                    <li><em>Opsional:</em> NIB perorangan / portofolio.</li>
+                  </ul>
+                  <p class="text-xs sm:text-sm text-slate-600 border-t border-slate-200 pt-2">
+                    <strong>Cara kirim:</strong> Kompres seluruh file menjadi <strong>1 arsip .ZIP</strong> (maks. 25 MB), unggah di bawah, dan konfirmasi otomatis akan dikirim ke email PIC dengan status awal <strong>Menunggu Verifikasi</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
 
             <div id="dropzone" class="border border-slate-300 bg-white rounded-md px-4 py-3.5 hover:border-ethos-blue transition cursor-pointer">
               <input type="file" id="dokumenZip" name="dokumenZip" accept=".zip,application/zip,application/x-zip-compressed" class="hidden" />
@@ -442,58 +470,7 @@
       </section>
 
       <!-- ===================================================================== -->
-      <!-- TAB 3: SYARAT & PROSEDUR                                              -->
-      <!-- ===================================================================== -->
-      <section id="tab-prosedur" class="tab-panel hidden bg-white rounded-md border border-slate-200 overflow-hidden">
-        <div class="px-6 py-5 border-b border-slate-200">
-          <h1 class="text-xl sm:text-2xl font-bold text-ethos-navy">Syarat &amp; Prosedur Registrasi Rekanan</h1>
-          <p class="text-sm sm:text-base text-slate-500 mt-1">Kelengkapan dokumen dikemas dalam 1 arsip <strong>.ZIP</strong> (maks. 25 MB).</p>
-        </div>
-        <div class="p-6 space-y-5 text-sm sm:text-[15px] text-slate-700">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-5 rounded-md bg-white border border-slate-200">
-              <h2 class="font-bold text-base text-ethos-navy mb-2.5">A. Vendor Badan Usaha (PT / CV)</h2>
-              <ul class="space-y-2 text-sm text-slate-600 list-disc pl-4 leading-relaxed">
-                <li><strong>Akta Pendirian Perusahaan</strong> &amp; SK Kemenkumham.</li>
-                <li><strong>Akta Perubahan Terakhir</strong> &amp; SK (jika ada perubahan pengurus/saham).</li>
-                <li><strong>NIB (OSS RBA)</strong> aktif beserta lampiran KBLI sesuai bidang usaha.</li>
-                <li><strong>NPWP Badan Usaha</strong> &amp; <strong>SPPKP</strong> (jika PKP).</li>
-                <li><strong>Company Profile</strong> (struktur organisasi, alamat, &amp; portofolio).</li>
-                <li><strong>KTP Direktur / PIC</strong> yang masih berlaku.</li>
-                <li><strong>Pakta Integritas</strong> bermeterai &amp; bertanda tangan (<button type="button" class="jump-pakta-btn text-ethos-blue hover:underline font-semibold">lihat &amp; sesuaikan draft</button>).</li>
-              </ul>
-            </div>
-
-            <div class="p-5 rounded-md bg-white border border-slate-200">
-              <h2 class="font-bold text-base text-ethos-navy mb-2.5">B. Vendor Individu / Perorangan</h2>
-              <ul class="space-y-2 text-sm text-slate-600 list-disc pl-4 leading-relaxed">
-                <li><strong>KTP (Kartu Tanda Penduduk)</strong> yang masih berlaku.</li>
-                <li><strong>NPWP Pribadi</strong> yang terdaftar dan terbaca jelas.</li>
-                <li><strong>Pakta Integritas</strong> bermeterai &amp; bertanda tangan (<button type="button" class="jump-pakta-btn text-ethos-blue hover:underline font-semibold">lihat &amp; sesuaikan draft</button>).</li>
-                <li><em>Opsional:</em> NIB Perorangan, portofolio hasil kerja, atau surat keterangan usaha jika tersedia.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="border-t border-slate-200 pt-4">
-            <h2 class="font-bold text-base text-ethos-navy mb-2.5">Prosedur Pengemasan &amp; Verifikasi</h2>
-            <ol class="space-y-2 text-sm text-slate-600 list-decimal pl-5 leading-relaxed">
-              <li>Masukkan seluruh dokumen PDF/scan yang jelas ke dalam satu folder lalu kompres menjadi <strong>1 file .ZIP</strong> (maks. 25 MB).</li>
-              <li>Unggah file <code>.zip</code> melalui tab <strong>Registrasi Vendor</strong>. Arsip tersimpan dan dapat langsung dibaca di Google Drive tim pengadaan.</li>
-              <li>Konfirmasi pendaftaran dikirimkan otomatis ke email terdaftar dengan status awal <strong>Menunggu Verifikasi</strong>.</li>
-            </ol>
-          </div>
-
-          <div class="pt-1">
-            <button type="button" data-tab="registrasi" class="nav-tab-trigger px-5 py-2.5 rounded-md bg-ethos-blue hover:bg-ethos-blueDark text-white font-semibold text-sm sm:text-[15px] transition">
-              Kembali ke Formulir Pendaftaran
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================== -->
-      <!-- TAB 4: KEBIJAKAN & ANTI-GRATIFIKASI (DOKUMEN KORPORAT BERSIH)         -->
+      <!-- TAB 3: KEBIJAKAN & ANTI-GRATIFIKASI (DOKUMEN KORPORAT BERSIH)         -->
       <!-- ===================================================================== -->
       <section id="tab-kebijakan" class="tab-panel hidden bg-white rounded-md border border-slate-200 overflow-hidden">
         <div class="px-6 py-5 border-b border-slate-200">
@@ -889,12 +866,32 @@
       flowModal.classList.remove('flex');
     }
 
+    const toggleProsedurBtn = document.getElementById('toggleProsedurBtn');
+    const prosedurDetailPanel = document.getElementById('prosedurDetailPanel');
+
+    if (toggleProsedurBtn && prosedurDetailPanel) {
+      toggleProsedurBtn.addEventListener('click', () => {
+        const isHidden = prosedurDetailPanel.classList.toggle('hidden');
+        toggleProsedurBtn.textContent = isHidden
+          ? 'Lihat rincian syarat & prosedur'
+          : 'Sembunyikan rincian syarat';
+      });
+    }
+
     openFlowModalBtn.addEventListener('click', openFlowModal);
     closeFlowModalX.addEventListener('click', closeFlowModal);
     closeFlowModalBtn.addEventListener('click', closeFlowModal);
     flowDetailBtn.addEventListener('click', () => {
       closeFlowModal();
-      switchTab('prosedur');
+      switchTab('registrasi');
+      if (prosedurDetailPanel && toggleProsedurBtn) {
+        prosedurDetailPanel.classList.remove('hidden');
+        toggleProsedurBtn.textContent = 'Sembunyikan rincian syarat';
+      }
+      setTimeout(() => {
+        const box = document.getElementById('syaratDokumenBox');
+        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
     });
 
     flowModal.addEventListener('click', (e) => {
