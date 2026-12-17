@@ -117,11 +117,16 @@
       <!-- TAB 1: REGISTRASI VENDOR (DEFAULT VIEW)                               -->
       <!-- ===================================================================== -->
       <section id="tab-registrasi" class="tab-panel bg-white rounded-md border border-slate-200 overflow-hidden">
-        <div class="px-6 py-5 border-b border-slate-200 bg-white">
-          <h1 class="text-xl sm:text-2xl font-bold text-ethos-navy">Registrasi Vendor Mandiri</h1>
-          <p class="text-sm sm:text-base text-slate-500 mt-1">
-            Formulir Prakualifikasi Rekanan &mdash; PT Etos Kreatif Indonesia
-          </p>
+        <div class="px-6 py-5 border-b border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold text-ethos-navy">Registrasi Vendor Mandiri</h1>
+            <p class="text-sm sm:text-base text-slate-500 mt-1">
+              Formulir Prakualifikasi Rekanan &mdash; PT Etos Kreatif Indonesia
+            </p>
+          </div>
+          <button type="button" id="openFlowModalBtn" class="text-sm font-medium text-ethos-blue hover:underline self-start sm:self-center">
+            Lihat Alur Pendaftaran
+          </button>
         </div>
 
         <!-- Success Result Panel -->
@@ -635,6 +640,98 @@
     </div>
   </footer>
 
+  <!-- POP-UP MODAL AWAL: ALUR PENDAFTARAN REKANAN -->
+  <div id="flowModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="flowModalTitle">
+    <div class="bg-white rounded-md border border-slate-200 shadow-xl w-full max-w-5xl max-h-[90vh] overflow-y-auto">
+      <!-- Modal Header -->
+      <div class="px-6 py-5 border-b border-slate-200 flex items-start justify-between gap-4">
+        <div>
+          <h2 id="flowModalTitle" class="text-xl sm:text-2xl font-bold text-ethos-navy">Alur Pendaftaran Rekanan</h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Tahapan registrasi dan verifikasi prakualifikasi mitra PT Etos Kreatif Indonesia
+          </p>
+        </div>
+        <button type="button" id="closeFlowModalX" aria-label="Tutup" class="p-1.5 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 4 Step Cards -->
+      <div class="p-6 bg-slate-50/70">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Step 1 -->
+          <div class="bg-white rounded-md border border-slate-200 p-5 text-center flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full bg-ethos-blue text-white flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-ethos-navy mb-2">1. Registrasi</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Pemohon (Badan Usaha / Perorangan) memilih jenis vendor dan melengkapi data profil perusahaan serta PIC aktif.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-white rounded-md border border-slate-200 p-5 text-center flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full bg-ethos-blue text-white flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-ethos-navy mb-2">2. Melengkapi Dokumen</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Kemas seluruh dokumen legalitas wajib ke dalam 1 file arsip <code class="font-semibold text-ethos-navy">.zip</code> (maks. 25 MB) lalu unggah pada formulir.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-white rounded-md border border-slate-200 p-5 text-center flex flex-col items-center justify-between">
+            <div class="flex flex-col items-center">
+              <div class="w-12 h-12 rounded-full bg-ethos-blue text-white flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <h3 class="text-base font-bold text-ethos-navy mb-2">3. Verifikasi Dokumen</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Tim internal kami melakukan pengecekan keabsahan dokumen yang dikirimkan (status awal: <em>Menunggu Verifikasi</em>).
+              </p>
+            </div>
+            <button type="button" id="flowDetailBtn" class="mt-3 text-sm font-semibold text-ethos-blue hover:underline">
+              Detail Syarat &rarr;
+            </button>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="bg-white rounded-md border border-slate-200 p-5 text-center flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full bg-ethos-blue text-white flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-ethos-navy mb-2">4. Selesai</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Setelah dinyatakan lolos verifikasi, pemohon tercatat sebagai rekanan resmi dan dapat mengikuti proses pengadaan.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-sm text-slate-500">
+          Seluruh proses registrasi dan pengadaan tidak dikenakan biaya administrasi apa pun.
+        </p>
+        <button type="button" id="closeFlowModalBtn" class="px-6 py-2.5 rounded-md bg-ethos-blue hover:bg-ethos-blueDark text-white font-semibold text-sm transition flex-shrink-0">
+          Mulai Pendaftaran
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- JAVASCRIPT LOGIC -->
   <script>
     // =========================================================================
@@ -657,6 +754,43 @@
     const tabPanels = document.querySelectorAll('.tab-panel');
     const navTabBtns = document.querySelectorAll('.nav-tab-btn');
     const navTriggers = document.querySelectorAll('[data-tab]');
+
+    // Startup Flow Modal Controls
+    const flowModal = document.getElementById('flowModal');
+    const openFlowModalBtn = document.getElementById('openFlowModalBtn');
+    const closeFlowModalX = document.getElementById('closeFlowModalX');
+    const closeFlowModalBtn = document.getElementById('closeFlowModalBtn');
+    const flowDetailBtn = document.getElementById('flowDetailBtn');
+
+    function openFlowModal() {
+      flowModal.classList.remove('hidden');
+      flowModal.classList.add('flex');
+    }
+
+    function closeFlowModal() {
+      flowModal.classList.add('hidden');
+      flowModal.classList.remove('flex');
+    }
+
+    openFlowModalBtn.addEventListener('click', openFlowModal);
+    closeFlowModalX.addEventListener('click', closeFlowModal);
+    closeFlowModalBtn.addEventListener('click', closeFlowModal);
+    flowDetailBtn.addEventListener('click', () => {
+      closeFlowModal();
+      switchTab('prosedur');
+    });
+
+    flowModal.addEventListener('click', (e) => {
+      if (e.target === flowModal) {
+        closeFlowModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !flowModal.classList.contains('hidden')) {
+        closeFlowModal();
+      }
+    });
 
     function switchTab(tabName) {
       tabPanels.forEach((panel) => {
