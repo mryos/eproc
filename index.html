@@ -385,8 +385,7 @@
             />
             <select id="tenderStatusFilter" class="px-3 py-1.5 rounded-md border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-ethos-blue/25 focus:border-ethos-blue outline-none">
               <option value="ALL">Semua Status</option>
-              <option value="Dibuka">Dibuka</option>
-              <option value="Evaluasi">Evaluasi</option>
+              <option value="On Proses">On Proses</option>
               <option value="Selesai">Selesai</option>
             </select>
           </div>
@@ -400,7 +399,6 @@
                   <th class="py-3 px-4 font-semibold">Kode</th>
                   <th class="py-3 px-4 font-semibold">Paket Pengadaan</th>
                   <th class="py-3 px-4 font-semibold">Kategori Usaha</th>
-                  <th class="py-3 px-4 font-semibold">Batas Akhir</th>
                   <th class="py-3 px-4 font-semibold">Status</th>
                   <th class="py-3 px-4 font-semibold text-right">Aksi</th>
                 </tr>
@@ -411,7 +409,7 @@
 
           <div class="rounded-md bg-white border border-slate-200 p-3.5 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <span>
-              <strong class="text-ethos-navy">Keterangan:</strong> Daftar di atas merupakan contoh jadwal pengadaan dan dapat disinkronkan langsung dengan tab <em>Tenders</em> di Google Sheets.
+              Untuk berpartisipasi pada paket pengadaan yang berstatus <strong class="text-ethos-navy">On Proses</strong>, calon rekanan wajib menyelesaikan registrasi prakualifikasi terlebih dahulu.
             </span>
             <button type="button" data-tab="registrasi" class="nav-tab-trigger text-ethos-blue font-semibold hover:underline flex-shrink-0 text-left">
               Registrasi Vendor &rarr;
@@ -690,32 +688,34 @@
     // Tender Announcement List & Filter
     const TENDER_LIST = [
       {
-        code: 'TND-2026-01',
-        title: 'Pengadaan Kemasan Folding Box & Label Produk Herbal Q1',
-        category: 'Kemasan & Percetakan (Packaging)',
-        deadline: '25 Des 2026',
-        status: 'Dibuka'
+        code: 'TND-01',
+        title: 'Tender TVC Placement',
+        category: 'Jasa Konsultansi, Pemasaran & Profesional',
+        status: 'On Proses'
       },
       {
-        code: 'TND-2026-02',
-        title: 'Pengadaan Bahan Baku Ekstrak Herbal & Madu Curah',
-        category: 'Pengadaan Bahan Baku & Material',
-        deadline: '30 Des 2026',
-        status: 'Dibuka'
+        code: 'TND-02',
+        title: 'Tender Communication Agency',
+        category: 'Jasa Konsultansi, Pemasaran & Profesional',
+        status: 'Selesai'
       },
       {
-        code: 'TND-2026-03',
-        title: 'Jasa Pengiriman & Distribusi Logistik Wilayah Jawa–Sumatera',
-        category: 'Logistik, Ekspedisi & Transportasi',
-        deadline: '05 Jan 2027',
-        status: 'Dibuka'
+        code: 'TND-03',
+        title: 'Tender Renovasi Kantor Rodamas',
+        category: 'Jasa Konstruksi, Sipil & MEP',
+        status: 'Selesai'
       },
       {
-        code: 'TND-2026-04',
-        title: 'Pemeliharaan & Kalibrasi Mesin Filling Sachet Otomatis',
+        code: 'TND-04',
+        title: 'Tender Media OOH',
+        category: 'Jasa Konsultansi, Pemasaran & Profesional',
+        status: 'Selesai'
+      },
+      {
+        code: 'TND-05',
+        title: 'Tender Genset Proquip',
         category: 'Mesin, Suku Cadang & Peralatan Industri',
-        deadline: '18 Des 2026',
-        status: 'Evaluasi'
+        status: 'Selesai'
       }
     ];
 
@@ -738,32 +738,28 @@
 
       if (filtered.length === 0) {
         tenderTableBody.innerHTML =
-          '<tr><td colspan="6" class="py-6 px-4 text-center text-slate-500 text-xs">Tidak ada paket tender yang sesuai filter.</td></tr>';
+          '<tr><td colspan="5" class="py-6 px-4 text-center text-slate-500 text-xs">Tidak ada paket tender yang sesuai filter.</td></tr>';
         return;
       }
 
       tenderTableBody.innerHTML = filtered
         .map((item) => {
-          const badgeClass =
-            item.status === 'Dibuka'
-              ? 'bg-ethos-sky text-ethos-blueDark border-sky-200'
-              : item.status === 'Evaluasi'
-              ? 'bg-ethos-orangeBg text-ethos-orangeDark border-orange-200'
-              : 'bg-slate-100 text-slate-600 border-slate-200';
+          const isOngoing = item.status === 'On Proses';
+          const badgeClass = isOngoing
+            ? 'bg-ethos-sky text-ethos-blueDark border-sky-200'
+            : 'bg-slate-100 text-slate-600 border-slate-200';
 
-          const actionHtml =
-            item.status === 'Dibuka'
-              ? `<button type="button" data-register-category="${item.category}" class="tender-register-btn px-3 py-1.5 rounded-lg bg-ethos-blue hover:bg-ethos-blueDark text-white text-xs font-bold transition">Daftar</button>`
-              : '<span class="text-xs text-slate-400">Ditutup</span>';
+          const actionHtml = isOngoing
+            ? `<button type="button" data-register-category="${item.category}" class="tender-register-btn px-3 py-1.5 rounded-md bg-ethos-blue hover:bg-ethos-blueDark text-white text-xs font-semibold transition">Daftar</button>`
+            : '<span class="text-xs text-slate-400">Ditutup</span>';
 
           return `
             <tr class="hover:bg-slate-50/70">
-              <td class="py-3 px-4 font-bold text-ethos-navy whitespace-nowrap">${item.code}</td>
+              <td class="py-3 px-4 font-semibold text-ethos-navy whitespace-nowrap">${item.code}</td>
               <td class="py-3 px-4 font-medium text-slate-800">${item.title}</td>
               <td class="py-3 px-4 text-slate-600">${item.category}</td>
-              <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${item.deadline}</td>
               <td class="py-3 px-4 whitespace-nowrap">
-                <span class="inline-block px-2.5 py-0.5 rounded-full border text-xs font-bold ${badgeClass}">${item.status}</span>
+                <span class="inline-block px-2.5 py-0.5 rounded border text-xs font-semibold ${badgeClass}">${item.status}</span>
               </td>
               <td class="py-3 px-4 text-right whitespace-nowrap">${actionHtml}</td>
             </tr>
